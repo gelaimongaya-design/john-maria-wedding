@@ -3503,3 +3503,12 @@ html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn:focus-visible{
   }
 }
 html.is-wide-phone .ov-maps .mapbtn{ font-size:min(1.60cqw, 15.6px); }
+
+@media (max-width:48em){
+  body.is-wall .pv-ask,
+  body.is-wall .pv-text .pv-lede{
+    font-size:min(calc(4.6vw - 2px), 18px);
+    line-height:1.5;
+  }
+  body.is-wall .pv-ta{ display:block; }
+}
