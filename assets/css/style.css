@@ -2620,7 +2620,7 @@ html.is-wide-phone #details img{
 
 html.is-wide-phone .pg-story{ background:var(--paper); }
 html.is-wide-phone .pg-story .canva{
-  display:block; width:88%; margin-inline:auto; height:auto;
+  display:block; width:96%; margin-inline:auto; height:auto;
 }
 
 html.is-wide-phone .pg-trio{
@@ -2945,7 +2945,7 @@ html.is-wide-phone .ov-maps .mapbtn::before{
 html.is-wide-phone .pg-story .sto-tap{
   display:block; position:absolute; z-index:3; padding:0; border:0;
   background:transparent; cursor:zoom-in; -webkit-tap-highlight-color:transparent;
-  left:35.07%; top:17.86%; width:29.74%; height:21.60%;
+  left:33.71%; top:17.86%; width:32.45%; height:21.60%;
 }
 html.is-wide-phone .pg-story .sto-tap:focus-visible,
 .pg-story .sto-tap:focus-visible{ outline:2px solid #4a4232; outline-offset:2px; }
