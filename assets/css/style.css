@@ -3485,7 +3485,8 @@ html.is-wide-phone .ov-maps .mapbtn,
 html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn,
 html:not(.is-wide-phone) .ov-maps .mapbtn{
   background:var(--ink); color:var(--paper);
-  border:1px solid var(--ink); border-radius:999px; box-shadow:none;
+  border:1.5px solid var(--paper); border-radius:999px;
+  box-shadow:0 0 0 1.5px var(--ink);
   font-family:'Lato', system-ui, sans-serif; font-weight:700;
   text-transform:uppercase; letter-spacing:.14em;
 }
@@ -3493,8 +3494,8 @@ html.is-wide-phone .ov-maps .mapbtn:hover,
 html.is-wide-phone .ov-maps .mapbtn:focus-visible,
 html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn:hover,
 html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn:focus-visible{
-  background:#000; border-color:#000;
-  box-shadow:none; transform:none;
+  background:#000; border-color:var(--paper);
+  box-shadow:0 0 0 1.5px #000; transform:none;
 }
 @media (min-width:60em){
   html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn{
