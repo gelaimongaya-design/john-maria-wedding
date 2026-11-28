@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <title>John + Maria</title>
 <meta name="description" content="Share your photographs and clips from John Rolly and Ma. Rhea's wedding, and see what everyone else has sent.">
@@ -27,122 +27,138 @@
 
 <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/reset.css?v=25">
-<link rel="stylesheet" href="assets/css/style.css?v=291">
-<script>
-/* The door. The code that came in the link is shown to the guest list
-   before any of the letter is drawn; the note in the stylesheet says what
-   this does and does not do. The page is held shut from here, the first
-   script the browser meets, so nothing of the invitation is ever on the
-   glass while the code is still unknown. */
-(function(){
-  /* The door is built but not yet shut. Turn it to true only once the
-     Guests sheet has its codes (run makeCodes in the script editor) and
-     the links have gone out; until then the site opens for anybody, as
-     it always has, so nothing is locked by surprise. The same line is in
-     index.html and both must say the same thing. */
+<link rel="stylesheet" href="assets/css/style.css?v=293">
+<script>(function() {
   var DOOR = false;
-
-  var API = 'https://script.google.com/macros/s/AKfycbwX7itsDawc_Cr2QFfYpwr4Q4VMH3MoiU3BDVISYa8P35Sl_t4vzWMe3ndbmg5jAn4N/exec';
-  var KEY = 'jm-let-in';
+  var API = "https://script.google.com/macros/s/AKfycbwX7itsDawc_Cr2QFfYpwr4Q4VMH3MoiU3BDVISYa8P35Sl_t4vzWMe3ndbmg5jAn4N/exec";
+  var KEY = "jm-let-in";
   var h = document.documentElement;
-
-  function add(name){ if ((' ' + h.className + ' ').indexOf(' ' + name + ' ') < 0) h.className = (h.className + ' ' + name).trim(); }
-  function drop(name){ h.className = (' ' + h.className + ' ').split(' ' + name + ' ').join(' ').replace(/\s+/g, ' ').trim(); }
-
-  if (!DOOR){ ask0(); return; }
-
-  add('is-shut');
-
-  function asked(){
-    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || '');
-    return m ? m[1] : '';
+  function add(name) {
+    if ((" " + h.className + " ").indexOf(" " + name + " ") < 0) h.className = (h.className + " " + name).trim();
   }
-  function kept(){
-    try { return JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e){ return null; }
+  function drop(name) {
+    h.className = (" " + h.className + " ").split(" " + name + " ").join(" ").replace(/\s+/g, " ").trim();
   }
-  function keep(v){ try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e){} }
-
-  /* the code is taken out of the address once it is known, so a guest who
-     copies what is in the bar does not hand their own code on with it */
-  function tidy(){
+  if (!DOOR) {
+    ask0();
+    return;
+  }
+  add("is-shut");
+  function asked() {
+    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || "");
+    return m ? m[1] : "";
+  }
+  function kept() {
     try {
-      if (!/[?&](?:i|code)=/.test(location.search || '')) return;
-      var rest = (location.search || '').replace(/^\?/, '').split('&').filter(function(p){
-        return p && !/^(?:i|code)=/.test(p);
-      }).join('&');
-      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + (location.hash || ''));
-    } catch (e){}
-  }
-
-  function told(payload){
-    window.__jmInvite = payload;
-    try { window.dispatchEvent(new CustomEvent('jm-invite', { detail: payload })); }
-    catch (old){
-      try { var ev = document.createEvent('Event'); ev.initEvent('jm-invite', false, false); window.dispatchEvent(ev); }
-      catch (ignored) {}
+      return JSON.parse(window.localStorage.getItem(KEY) || "null");
+    } catch (e) {
+      return null;
     }
   }
-
-  function letIn(payload){
+  function keep(v) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(v));
+    } catch (e) {}
+  }
+  function tidy() {
+    try {
+      if (!/[?&](?:i|code)=/.test(location.search || "")) return;
+      var rest = (location.search || "").replace(/^\?/, "").split("&").filter(function(p) {
+        return p && !/^(?:i|code)=/.test(p);
+      }).join("&");
+      history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + (location.hash || ""));
+    } catch (e) {}
+  }
+  function told(payload) {
+    window.__jmInvite = payload;
+    try {
+      window.dispatchEvent(new CustomEvent("jm-invite", {
+        detail: payload
+      }));
+    } catch (old) {
+      try {
+        var ev = document.createEvent("Event");
+        ev.initEvent("jm-invite", false, false);
+        window.dispatchEvent(ev);
+      } catch (ignored) {}
+    }
+  }
+  function letIn(payload) {
     if (payload) told(payload);
-    drop('gate-told'); drop('gate-off'); drop('is-shut');
+    drop("gate-told");
+    drop("gate-off");
+    drop("is-shut");
     tidy();
   }
-
   var code = asked(), held = kept();
   if (!code && held && held.code) code = held.code;
-
-  if (!code){ add('gate-told'); return; }
-  if (held && held.code === code && held.found){ letIn(held); return; }
-
-  /* With the door open the code is still worth asking about: an
-     invitation opened from its own link goes straight to its own names,
-     and nothing is held back while the answer comes. */
-  function ask0(){
-    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || '');
-    var c = m ? m[1] : '';
+  if (!code) {
+    add("gate-told");
+    return;
+  }
+  if (held && held.code === code && held.found) {
+    letIn(held);
+    return;
+  }
+  function ask0() {
+    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || "");
+    var c = m ? m[1] : "";
     var held = null;
-    try { held = JSON.parse(window.localStorage.getItem('jm-let-in') || 'null'); } catch (e){}
+    try {
+      held = JSON.parse(window.localStorage.getItem("jm-let-in") || "null");
+    } catch (e) {}
     if (!c && held && held.code) c = held.code;
     if (!c) return;
-    if (held && held.code === c && held.found){ told(held); tidy(); return; }
-    fetch(API + '?code=' + encodeURIComponent(c))
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (!d || !d.found) return;
-        d.code = c; told(d); tidy();
-        try { window.localStorage.setItem('jm-let-in', JSON.stringify(d)); } catch (e){}
-      })
-      .catch(function(){});
+    if (held && held.code === c && held.found) {
+      told(held);
+      tidy();
+      return;
+    }
+    fetch(API + "?code=" + encodeURIComponent(c)).then(function(r) {
+      return r.json();
+    }).then(function(d) {
+      if (!d || !d.found) return;
+      d.code = c;
+      told(d);
+      tidy();
+      try {
+        window.localStorage.setItem("jm-let-in", JSON.stringify(d));
+      } catch (e) {}
+    }).catch(function() {});
   }
-
-  function ask(){
-    drop('gate-off'); drop('gate-told');
+  function ask() {
+    drop("gate-off");
+    drop("gate-told");
     var over = false;
-    var bell = window.setTimeout(function(){ if (!over){ over = true; add('gate-off'); } }, 25000);
-
-    fetch(API + '?code=' + encodeURIComponent(code))
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (over) return;
-        over = true; window.clearTimeout(bell);
-        if (d && d.found){ d.code = code; keep(d); letIn(d); }
-        else add('gate-told');
-      })
-      .catch(function(){
-        if (over) return;
-        over = true; window.clearTimeout(bell);
-        add('gate-off');
-      });
+    var bell = window.setTimeout(function() {
+      if (!over) {
+        over = true;
+        add("gate-off");
+      }
+    }, 25e3);
+    fetch(API + "?code=" + encodeURIComponent(code)).then(function(r) {
+      return r.json();
+    }).then(function(d) {
+      if (over) return;
+      over = true;
+      window.clearTimeout(bell);
+      if (d && d.found) {
+        d.code = code;
+        keep(d);
+        letIn(d);
+      } else add("gate-told");
+    }).catch(function() {
+      if (over) return;
+      over = true;
+      window.clearTimeout(bell);
+      add("gate-off");
+    });
   }
-
-  document.addEventListener('click', function(ev){
-    if (ev.target && ev.target.id === 'gate-retry') ask();
+  document.addEventListener("click", function(ev) {
+    if (ev.target && ev.target.id === "gate-retry") ask();
   });
-
   ask();
-})();
-</script>
+})()</script>
 </head>
 <body class="is-wall">
 
@@ -169,18 +185,16 @@
 <main id="suite" class="is-lit">
   <section class="pg pg-pv" id="photos">
     <div class="pv-in">
-      <img class="pv-scr" src="assets/img/scr-pv.png"
-           alt="Our story, your version" width="883" height="513">
+      <img class="pv-scr" src="assets/img/scr-pv.png" alt="Our story, your version" width="883" height="513">
 
       <div class="pv-text">
         <p class="pv-lede">Please add your name, then choose what you would like to share.</p>
 
         <div class="share" id="share" hidden>
           <label class="field-label" for="share-name">Your name</label>
-          <input class="field" id="share-name" type="text" autocomplete="name"
-                 placeholder="So we know whose photos these are">
+          <input class="field" id="share-name" type="text" autocomplete="name" placeholder="So we know whose photos these are">
 
-          <input id="share-pick" type="file" accept="image/*,video/*" multiple hidden>
+          <input id="share-pick" type="file" accept="image/*,video/*" multiple="multiple" hidden>
           <button class="cta" type="button" id="share-choose">Upload your photos and videos</button>
           <p class="hint">Photos and short clips work best. A long video may take a while,
              or be too big to send here.</p>
@@ -228,10 +242,8 @@
 
 <button class="music" id="music-toggle" type="button" aria-label="Play music" aria-pressed="false" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path class="m-on"  d="M4 9v6h4l5 4V5L8 9H4z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12"
-          fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-    <path class="m-off" d="M4 9v6h4l5 4V5L8 9H4z M17 9.5l4 5 M21 9.5l-4 5"
-          fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="m-on" d="M4 9v6h4l5 4V5L8 9H4z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="m-off" d="M4 9v6h4l5 4V5L8 9H4z M17 9.5l4 5 M21 9.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
   </svg>
 </button>
 

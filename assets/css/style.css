@@ -52,9 +52,6 @@
 html{ -webkit-text-size-adjust:100%; }
 html.is-sealed, html.is-sealed body{ overflow:hidden; height:100%; }
 
-/* room for the scrollbar is kept on both sides, not just the one it lives
-   on, so the paper sits in the middle of the window rather than a scrollbar
-   width to the left of it */
 html{ scrollbar-gutter:stable both-edges; overflow-x:hidden; }
 
 body{
@@ -105,9 +102,7 @@ b, strong{ font-weight:700; }
   position:fixed; inset:0; z-index:90;
 
   display:grid; place-items:center;
-  /* The woods are a film, and a film takes a moment to arrive. Behind it
-     lies a still of its first frame, so the envelope is never shown for an
-     instant against bare white. */
+
   background:#17210F url(../img/forest-wide-first.jpg) center center / cover no-repeat;
   padding:clamp(16px,5vw,40px);
   padding-bottom:calc(clamp(16px,5vw,40px) + env(safe-area-inset-bottom,0px));
@@ -115,10 +110,6 @@ b, strong{ font-weight:700; }
 }
 #overture.is-leaving{ pointer-events:none; }
 
-/* On a telephone the envelope is laid on the woods it is inviting people
-   to: a slow drift over the treetops, behind everything else on the page.
-   It is put there by hand once the page knows it is on a telephone, so a
-   laptop never asks for the film at all. */
 .env-woods{
   position:absolute; inset:0; z-index:0;
   width:100%; height:100%; object-fit:cover;
@@ -132,11 +123,7 @@ b, strong{ font-weight:700; }
 .paper-fly{
   position:fixed; z-index:90; pointer-events:none;
   transform-origin:50% 0;
-  /* the letter is given a surface of its own to grow on, so the glass is
-     not asked to work out the whole page again on every frame */
-  /* Only the move is promised ahead. Naming the cut here as well kept the
-     letter off the surface the screen can carry on its own, and the cut
-     stops changing long before the letter sets off anyway. */
+
   will-change:transform;
   contain:paint;
 }
@@ -144,8 +131,7 @@ b, strong{ font-weight:700; }
 
 #suite.is-arriving{
   position:relative; z-index:95;
-  /* the sheet is told it is about to travel, so the screen can have its
-     surface ready instead of making it while the letter is moving */
+
   will-change:transform;
 }
 html.is-arriving{ overflow:hidden; }
@@ -173,17 +159,6 @@ html.is-arriving{ overflow:hidden; }
 .env-sheet{ position:absolute; inset:0; z-index:2; }
 .env-body, .env-cut{ left:0; top:0; width:100%; }
 
-/* Her own cut of the calla lilies, kept at the size she drew them and set
-   so the stems finish level with the foot of the envelope, as in her film.
-   The envelope's own drawing no longer carries the flowers at all, so
-   nothing of the white paper they were cut from is left around them. */
-/* Her lilies stand at the envelope's bottom-right corner, and her stem leans
-   away from the edge as it goes down, which left a wedge of the envelope's
-   white between the two -- nothing at the top, five pixels at the foot. It
-   used to be covered by the white rim the cut-out carried; with the rim
-   cleaned off, the wedge showed. The flowers are set four pixels further
-   over so the stem meets the edge squarely, and a pixel lower so it meets
-   the foot too. */
 .env-lily{ z-index:5; left:60.05%; top:32.04%; width:42.49%; }
 .env-rose{ z-index:5; left:10.56%; top:26.51%; width:17.82%; }
 .env-body{ opacity:0; }
@@ -207,10 +182,6 @@ html.is-arriving{ overflow:hidden; }
                backface-visibility:hidden; }
 .flap-back{ transform:rotateX(180deg); }
 
-/* Their names are written on sooner and finish sooner, so the whole of
-   "John and Maria" is standing there to be read well before a finger
-   reaches the pearl; before, the hand was still writing when the
-   envelope was already being opened. */
 .env-sheet .env-script{
   clip-path:inset(0 100% 0 0);
   animation:writeon 1.35s steps(19) .42s both;
@@ -224,111 +195,48 @@ html.is-arriving{ overflow:hidden; }
   transform:rotateX(-104deg);
   transition:transform 1.25s cubic-bezier(.4,0,.62,1) .12s;
 }
-/* The flap carries her lace, so it stays in sight for the whole turn and
-   only leaves once it has finished turning and lies behind the lining. */
+
 #overture.is-open .env-flap{
   opacity:0; transition:opacity .3s ease 1.08s;
 }
 
-/* The flowers are not folded: they stand where they are drawn while the
-   flap turns back under them, and only then do they fade, into the
-   flowers of the open drawing. So the sheet itself is kept, the envelope
-   face and its writing leave, and the flowers hold and then go. */
 #overture.is-open .env-sheet{ opacity:1; }
 #overture.is-open .env-body{ opacity:0; transition:opacity .35s ease; }
-/* the names hold a moment after the tap and then go softly, rather than
-   being snatched away the instant the flap moves */
+
 #overture.is-open .env-cue{ opacity:0; transition:opacity .3s ease; }
 #overture.is-open .env-caps,
 #overture.is-open .env-script{ opacity:0; transition:opacity .52s ease .14s; }
 #overture.is-open .env-lily,
 #overture.is-open .env-rose{ animation:bloom-go 1.9s ease forwards; }
-/* the flowers stand as they are, then go; they never dip first */
+
 @keyframes bloom-go{
   0%{ opacity:1; } 50%{ opacity:1; } 100%{ opacity:0; }
 }
 
-/* the picture carries a margin around the envelope so that the sprays keep
-   their outermost petals, so it is laid a little wider than the envelope
-   itself and pulled back up and to the left by that same margin */
-/* The envelope was drawn for a white page: what looks like its paper is the
-   page showing through, and only the lace, the flap and the flowers are
-   really there. Over the woods that reads as a hole, so the pocket is given
-   paper of its own, cut to the same mouth the letter rises out of. */
 .env-paper{ display:none; }
 
-/* The paper is the envelope itself, not the picture it was cut from: the
-   picture is laid wider than the envelope so the rose and the lilies keep
-   their outermost petals, and paper that wide reads as a white card lying
-   behind the whole thing. So it is given the envelope's own corners -- the
-   ones her lace hangs from, which is also where the letter is centred. */
-/* Shut, her envelope stands taller than the front of it that her open
-   drawing shows: the flap folds over the back, and the back is the taller
-   piece. So the paper of the envelope is given her own shut proportion,
-   1000 by 763, with its foot on the foot of the pocket; the pocket, the
-   lace and the letter all sit on it.
-
-   When it opens, the paper is cut back to the mouth, and what is above
-   the mouth is her open drawing instead: the lining and the turned flap. */
 .env-paper{
   display:block; position:absolute; z-index:0;
   left:19.62%; top:33.373cqw; width:60.52%; aspect-ratio:1000/763;
   background:#FFFFFF;
 }
 
-/* Nothing of the paper is ever taken away: it ends at the mouth from the
-   first moment, and what lies above the mouth is the flap while the
-   envelope is shut and her lining once it is open. With nothing to time,
-   there is no moment when neither is there, and so no seam. */
-
-/* ------------------------------------------------------------------
-   The open envelope, and her flowers beside it.
-
-   She drew the open envelope on its own, with no flowers printed into
-   it, and each flower on its own as well. So the envelope is one layer
-   and the flowers are two more: the envelope may be laid at whatever
-   size the shut one needs, and the flowers keep the size she drew them
-   and simply fade, rather than being carried along.
-
-   The drawing is 1323 x 1651, its mouth lies across it at 42.7%, from
-   3.4% to 96.83%, and its point is at 50.4%, 67.2%. On a telephone the
-   mouth is given the width of the shut envelope's own mouth (80.45% of
-   the stage) and set where that mouth was; on a laptop it keeps the
-   width it had before.
-   ------------------------------------------------------------------ */
-/* Her open drawing is set so that the foot of its pocket lands on the foot
-   of the envelope's own paper: otherwise the paper runs on below her
-   drawing and the envelope shows a seam across its bottom. */
 .env-wide, .env-pocket{
   left:13.877%; top:-4.95%; width:72.377%;
 }
 
-/* The lower half of her drawing is the envelope itself, and it is there
-   from the first moment: shut or open, it is the same envelope, and only
-   what happens above its mouth changes. */
-/* The front of the envelope -- the panel with the two folded edges meeting
-   in a V. It is the piece the letter slides behind, so it is kept in front
-   of everything: the letter goes into the envelope, not over it. */
 .env-pocket{
   z-index:3;
   clip-path:polygon(0 42.7%, 3.4% 42.7%, 50.4% 67.2%, 96.83% 42.7%,
                     100% 42.7%, 100% 100%, 0 100%);
 }
 
-/* The flap turned back, and the lining of the envelope behind the letter:
-   everything above the two folded edges of the front panel. It is not
-   faded in but uncovered, in step with the shut flap turning away, so the
-   paper the flap leaves behind is already lining and never a hole. */
 .env-wide{
   z-index:1;
   clip-path:polygon(0 42.7%, 100% 42.7%, 100% 42.7%, 96.83% 42.7%,
                     50.4% 42.7%, 3.4% 42.7%, 0 42.7%);
 }
 
-/* Her open drawing carries no flowers of its own, so the two she cut out
-   are set beside it where she placed them: one over the left of the lace,
-   the bunch at the foot on the right. They arrive as the shut envelope's
-   lilies and rose go. */
 .env-bloom{ z-index:5; opacity:0; pointer-events:none; }
 .env-bloom-b{ left:10.90%; top:26.61%; width:21.14%; }
 .env-bloom-a{ left:64.94%; top:63.40%; width:30.86%; }
@@ -342,8 +250,7 @@ html.is-arriving{ overflow:hidden; }
 
 .card-slot{
   position:absolute; z-index:2;
-  /* the slot ends where the envelope ends, so the letter is never seen
-     below it: it comes up out of the pocket, not in from beside it */
+
   left:0; right:0; top:-600%; bottom:14.84%;
   overflow:hidden; pointer-events:none;
 
@@ -362,9 +269,7 @@ html.is-arriving{ overflow:hidden; }
   position:absolute; inset:0;
   width:100%; height:100%; max-width:none;
 }
-/* the shadow belongs to the card, not to the picture on it, so that the
-   picture can be laid out larger for the growing without the shadow
-   growing with it */
+
 .env-card{ box-shadow:0 10px 26px -16px rgba(80,76,68,.5); }
 
 #overture.is-open .env-card{ transform:translateY(-32.52cqw); }
@@ -686,11 +591,6 @@ body{ background:var(--grey); }
 .verse-num{ width:min(18%,96px); }
 .verse-line{ width:min(94%,620px); }
 
-/* The verse is laid out piece by piece only where there is room for it:
-   on a laptop, where her own drawing of the page is shown instead. In
-   between -- a tablet held upright, or a window not opened full -- those
-   places overlapped, the big script falling across the photograph, so
-   there the four pieces simply stand one under the other. */
 @media (min-width:60em){
   .verse{
     position:relative; width:100%; aspect-ratio:1366/768;
@@ -793,10 +693,7 @@ body{ background:var(--grey); }
 
 .prelude-in{
   position:absolute; inset:0;
-  /* Her lettering and the counting lie right across the photograph, and
-     being laid over it they were swallowing the tap meant for the picture
-     itself. Nothing in here is to be pressed, so taps pass straight
-     through to the photograph beneath. */
+
   pointer-events:none;
   display:grid; align-content:space-between; justify-items:center;
   padding-block:clamp(1.2rem,5vw,3.4rem) clamp(1rem,4.4vw,3rem);
@@ -1131,7 +1028,7 @@ body{ background:var(--grey); }
 }
 
 .scr-gift{ width:min(86%,420px); }
-/* set off to one side only where her own drawing of the page is shown */
+
 @media (min-width:60em){
   .scr-gift{ width:64.3%; justify-self:start; margin-left:24.1%; }
 }
@@ -1144,9 +1041,6 @@ body{ background:var(--grey); }
 .taped-g1 .tape, .taped-g2 .tape{ width:55%; }
 .taped-g1, .taped-g2{ width:min(58%,260px); }
 
-/* The two taped photographs are pinned to the corners of her page only
-   where that page is her drawing. In between they fell across the asking
-   itself, so there they stay in the column with everything else. */
 @media (min-width:60em){
   .pg-gift{ position:relative; }
 
@@ -1405,9 +1299,7 @@ body{ background:var(--grey); }
   .has-canva .canva{
     display:block; width:100%; height:auto; margin:0;
   }
-  /* the page lays its children out in a grid, so a picture would be given
-     only the width of the file inside it; it is told to take the whole row
-     so her drawing reaches both edges */
+
   .has-canva > picture{ display:block; width:100%; }
 
   .has-canva > .live{
@@ -1415,13 +1307,7 @@ body{ background:var(--grey); }
     position:absolute; width:1px; height:1px; margin:-1px; padding:0;
     overflow:hidden; clip-path:inset(50%); border:0; white-space:nowrap;
   }
-  /* On these pages her drawing carries the picture and the words, and this
-     layer is held one pixel wide so a reader that speaks the page still has
-     the words. Its photographs, tapes and lettering are never seen, yet the
-     browser was still fetching and unpacking every one of them -- three and a
-     half megabytes of each visit. Pictures that cannot be seen are taken out
-     of the layout, which is what stops them being asked for at all. The words
-     are untouched. */
+
   .has-canva > .live img,
   .has-canva > .live picture,
   .has-canva > .live svg{ display:none; }
@@ -1657,15 +1543,6 @@ br.hold{ display:none; }
   .end-c{ font-size:min(1.30cqw, 23.9px); }
   .end-mark{ position:absolute; left:88.3%; top:14.3%; width:7.2%; justify-self:auto; }
 
-  /* The spacing she asked for, measured off the bar she sent: her lettering
-     ends at 18.3% of the width, the first column runs 30.9%..49.9%, the
-     second 55.9%..74.9%, her mark 87.7%..94.9%. Everything here is placed in
-     hundredths of the bar's own width, so those proportions only come out
-     when the bar is about fifteen hundred and sixty wide -- at the full
-     nineteen hundred the writing stays the same size while every space
-     around it grows. The bar is held there and stands in the middle. The
-     black behind it belongs to the page, so it still runs the whole way
-     across. */
   html:not(.is-wide-phone) .end-who{ width:max-content; max-width:22%; }
   html:not(.is-wide-phone) .end-who:nth-of-type(1){ left:30.9%; }
   html:not(.is-wide-phone) .end-who:nth-of-type(2){ left:55.9%; }
@@ -1760,8 +1637,7 @@ br.hold{ display:none; }
 
   .rsvp-party .seats{ justify-self:center; text-align:center; }
   .guest-n{ text-align:center; }
-  /* the answer reads under the name, so it is set under the middle of it
-     rather than away at the left edge of the column */
+
   .reply-done{ justify-self:center; text-align:center; }
   .rsvp-party > .hint{ justify-self:center; text-align:center; }
 
@@ -1929,7 +1805,7 @@ br.hold{ display:none; }
 @media (min-width:60em){
 
   .pv-text .pv-lede, .pv-ask{ font-size:min(2.05cqw, 26.1px); }
-  .pv-text{ padding-top:7.40cqw; }   /* the lace hangs five per cent of the page over this top edge */
+  .pv-text{ padding-top:7.40cqw; }
   .pv-text .pv-lede + .pv-lede{ margin-top:3.60cqw; }
   .pv-qr{ margin-top:4.00cqw; }
   .share{ margin-top:2.10cqw; }
@@ -1956,7 +1832,6 @@ br.hold{ display:none; }
   .end-mark{ position:absolute; left:88.3%; top:14.3%; width:7.2%; height:auto; justify-self:auto; }
 }
 
-/* her writing, at the size she set it against the envelope */
 .env-sheet .env-caps{
   left:30.019%; top:29.325%; width:28.548%; z-index:4;
 }
@@ -1994,11 +1869,6 @@ br.hold{ display:none; }
   #overture.is-open .env-card{ transform:translateY(-46.3cqw); }
 }
 
-/* The letter is cut to a size the envelope could really hold: narrower
-   than its mouth and shorter than its body. It waits with its head under
-   the mouth and rises until a little under half of it is showing, its foot
-   still inside the pocket -- it comes out of the envelope rather than
-   standing beside it. */
 .env-card{ left:21.53%; width:56.7%; bottom:-50.8cqw; }
 #overture.is-open .env-card{ transform:translateY(-37cqw); }
 
@@ -2119,9 +1989,6 @@ br.hold{ display:none; }
     rgba(0,0,0,0) 0, #000 2.6%, #000 97.4%, rgba(0,0,0,0) 100%);
 }
 
-/* the lace down the sides of the paper is the letter's own lace, cut from
-   the same picture, so the band is the same width and the same pattern
-   where the two meet */
 #suite{ padding-inline:max(16px, calc(var(--sheet) * 0.13796)); }
 #suite::before, #suite::after{ width:max(16px, calc(var(--sheet) * 0.13796)); }
 
@@ -2248,10 +2115,6 @@ body.is-wall .nav{
 body.is-wall .nav-mark .mark-jm{ color:#F2F1EC; opacity:.92; }
 body.is-wall .nav-in{ justify-content:center; }
 
-/* Her lace at the head of this page was drawn on the page itself, so it slid
-   away the moment anything was scrolled and the bar was left on its own. It
-   is hung from the bar instead -- the bar already stays -- on the page's own
-   black, so the two travel together and what passes goes behind them. */
 body.is-wall .pg-pv::before{ content:none; }
 body.is-wall .nav::after{
   content:""; position:absolute; left:0; right:0; top:100%;
@@ -2421,9 +2284,7 @@ body.is-held{ overflow:hidden; }
   display:grid; place-items:center;
   padding:.7rem; touch-action:none;
 }
-/* the finger lands on the picture itself, and a picture does not take the
-   stage's setting, so it is told here too that the page is not to be
-   scrolled or the picture dragged away by the browser */
+
 .shade-img{
   touch-action:none;
   user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
@@ -2465,42 +2326,24 @@ body.is-held{ overflow:hidden; }
 .shade-prev{ left:.1rem; top:50%; margin-top:-1.5rem; }
 .shade-next{ right:.1rem; top:50%; margin-top:-1.5rem; }
 
-/* On a telephone the page is laid out at the width of a laptop and scaled
-   down to fit, so the pages read the way they were drawn. There the paper is
-   given the whole screen: the grey either side of it would be a third of a
-   small screen spent on nothing. */
 html.is-wide-phone #suite{ --sheet:100vw; }
 
-/* The lace down the sides is left off there too. Drawn at this width the two
-   bands take better than a quarter of a small screen, and what they take is
-   taken from the words. The paper keeps its grain; it simply runs to the
-   edge of the glass, as it does when the paper is held closer. */
 html.is-wide-phone #suite{ padding-inline:0; }
 html.is-wide-phone #suite::before,
 html.is-wide-phone #suite::after{ display:none; }
 
-/* The arch that cuts the paper away above a dark page is a strip laid over
-   the seam. Where its top edge met the page above, a hair of the page could
-   show through once the phone drew it at a part of a pixel, which read as a
-   line straight across. The strip is pulled up by one pixel so the two
-   overlap, and it is given the paper under its picture so nothing can show
-   through it. */
 .seam-arch::after{
   margin-top:-1px;
   background-color:var(--paper);
 }
 
-/* On a telephone the words of the menu are shown instead of the three lines,
-   the way the laptop shows them, but set larger and further apart so a
-   fingertip lands on the one it meant. They fall into rows under the mark. */
 html.is-wide-phone .nav-in{
   flex-wrap:wrap; justify-content:center;
   padding-block:.5rem; row-gap:.35rem; column-gap:2rem;
-  /* the bar is given the whole screen, not just the width of the paper */
+
   width:100vw; max-width:none; margin-inline:calc((100vw - 100%) / -2);
 }
-/* The three lines, as before, but drawn at a size a finger can find, and
-   the list they open set large enough to read at this scale. */
+
 html.is-wide-phone .nav-burger{
   width:74px; height:74px; padding:18px 10px; gap:9px;
 }
@@ -2516,51 +2359,24 @@ html.is-wide-phone .nav-menu a{
   font-size:1.5rem; letter-spacing:.18em; padding:1rem 0;
 }
 
-/* Held to the top of the screen on a telephone the way it is on a laptop.
-   Being taken out of the flow, the sheet is given its height back as room
-   at the top so nothing hides under it. */
 html.is-wide-phone .nav{
   position:fixed; top:0; left:0; right:0; width:100vw;
-  /* over the lace at the edges of the paper, which otherwise covers the
-     three lines and the left of the list they open */
+
   z-index:60;
 }
 html.is-wide-phone #suite{ padding-top:var(--nav-real, 154px); }
 
-/* Where a telephone leaves a strip of nothing under the last page, as it can
-   when its toolbars slide away, that strip is the colour the page ends in
-   rather than the surface the envelope was lying on. */
 html.is-wide-phone body{ background:var(--night); }
 
-/* While the letter is still growing it does not yet reach the top of the
-   screen, and the dark behind the paper showed above it as a black band.
-   For as long as the letter is on its way, what lies behind it is the grey
-   of the lace she drew down the letter's own border, rather than white:
-   against white the paper had no edge at all. */
 html.is-wide-phone.is-arriving body{ background:var(--grey); }
 
-/* On the photographs page the asking above the box is centred, so what is
-   typed in the box is centred too, at every width. */
 body.is-wall .share .field{ text-align:center; }
 
-
-/* ------------------------------------------------------------------
-   The telephone pages.
-
-   A telephone is given the laptop's width and shrunk to fit, so every
-   rule written for a wide screen reaches it. These are the pages drawn
-   for the telephone itself: one column, held in the hand, with the
-   pieces where they were drawn to be.
-   ------------------------------------------------------------------ */
-
-/* the invitation photograph fills the glass, the way it was drawn */
 html.is-wide-phone .pg-land{
   aspect-ratio:auto;
   min-height:calc(100svh - var(--nav-real, 154px));
 }
-/* She keeps John at the left edge of the photograph, so the window on it is
-   moved over to hold him; and the writing over it is given one close shadow
-   instead of two wide ones, which were softening the letters. */
+
 html.is-wide-phone .pg-land > picture{
   display:block; position:absolute; inset:0;
 }
@@ -2574,32 +2390,18 @@ html.is-wide-phone .land-where{ bottom:3.2%; font-size:2.5vw; font-weight:700; }
 html.is-wide-phone .land-when{ left:4%; }
 html.is-wide-phone .land-where{ right:4%; }
 
-/* her telephone drawings stand in for the laptop ones, page by page */
-
 html.is-wide-phone .pg-letter.cv-inset{  aspect-ratio:2148/3416; }
 html.is-wide-phone .pg-details.cv-inset{ aspect-ratio:2024/3248; }
 html.is-wide-phone .pg-faq.cv-inset{     aspect-ratio:1664/2910; }
 
-/* the drawings reach the two edges of the glass, the way they were made */
 html.is-wide-phone .has-canva.cv-inset .canva{
   left:0; top:0; width:100%; height:100%; object-fit:cover;
 }
 
-/* the wrapper that lets a telephone pick its own drawing must not take up
-   room of its own */
 .has-canva > picture{ display:block; }
-/* Her sheet of notes is given the shape of her drawing plus the breath of
-   paper set above it; shaped to the drawing alone, the page came out that
-   breath too short and cut the last line -- "black and/or white." -- in
-   half along the bottom. (0.035 of the sheet is 61 parts of her drawing's
-   1745 across.) */
+
 html.is-wide-phone .note-page{ aspect-ratio:1745/3268; }
 
-/* the living pieces move to where she drew them on the telephone page */
-/* Measured off her own drawing: she set the two buttons in a band from
-   47.57% to 50.09% down the page, and the writing inside them stood more
-   than half the height of the button. Ours sat higher, was a third too
-   tall and carried lettering so small the button looked empty. */
 html.is-wide-phone .ov-maps{ top:47.57%; height:2.52%; }
 html.is-wide-phone .ov-maps .mapbtn{
   width:14%; font-size:min(2.30cqw, 22.5px);
@@ -2608,14 +2410,6 @@ html.is-wide-phone .ov-maps .mapbtn{
 html.is-wide-phone .ov-maps .mapbtn:first-child{ left:28%; }
 html.is-wide-phone .ov-maps .mapbtn:last-child{  left:57%; width:13%; }
 
-
-
-/* Her telephone drawings already carry the photographs, the tape and the
-   script, so the loose pieces that are laid over the laptop drawing are
-   taken away. What stays is only what has to be alive: the two map buttons,
-   which are made see-through and left sitting exactly on the drawn ones so
-   a thumb still finds them, and the code, which is kept as a real picture
-   so a camera can read it. */
 html.is-wide-phone .ov-det,
 html.is-wide-phone .ov-story,
 html.is-wide-phone .ov-g1,
@@ -2623,23 +2417,16 @@ html.is-wide-phone .ov-g2,
 html.is-wide-phone .ov-verse,
 html.is-wide-phone .ov-song{ display:none; }
 
-/* Her drawn pills are lifted off the telephone page too, the way they were
-   off the laptop one, and these are the buttons now: filled in ink, drawn up
-   beside each other, and the pair centred under the address above. */
 html.is-wide-phone .ov-maps .mapbtn{
   border:1.5px solid var(--ink); background:var(--ink); color:var(--paper);
   box-shadow:none; border-radius:999px;
 }
-/* and set on the middle she herself gave them -- 49.14% of the page, not
-   the middle of the address above, which she drew a little to the right */
+
 html.is-wide-phone .ov-maps .mapbtn:first-child{ left:32.74%; width:15.60%; }
 html.is-wide-phone .ov-maps .mapbtn:last-child{  left:50.54%; width:15.00%; }
 
 html.is-wide-phone .ov-qr{ left:30%; top:39%; width:36%; aspect-ratio:1/1; }
 
-/* The timeline, the sharing page and the reply card were laid out sideways
-   for a laptop. On a telephone they go back to the single column they were
-   first written as, which is how she drew them. */
 html.is-wide-phone .time-in{
   position:static; display:grid; gap:clamp(2.2rem,6vw,3rem);
   aspect-ratio:auto; container-type:normal;
@@ -2680,7 +2467,6 @@ html.is-wide-phone .pv-scr{ width:min(72%,460px); }
 html.is-wide-phone .pv-link .cta{ height:auto; font-size:2.4vw; padding:.85em 2em; }
 html.is-wide-phone .share{ width:min(100%,32rem); margin:0; gap:.9rem; }
 
-/* the reply card is drawn on black, the way she set it */
 html.is-wide-phone .pg-rsvp{ background:var(--night); color:#F2F1EC; }
 html.is-wide-phone .pg-rsvp .rsvp-lede,
 html.is-wide-phone .pg-rsvp .field-label,
@@ -2694,12 +2480,8 @@ html.is-wide-phone .time-left{ margin-inline:auto; }
 html.is-wide-phone .taped-d{ margin-inline:auto; }
 html.is-wide-phone .pv-in{ grid-template-columns:1fr; }
 
-/* the reply heading is drawn in dark ink for a pale page; on the black card
-   it is turned about so it reads white, the way she drew it */
 html.is-wide-phone .scr-rsvp{ filter:invert(1); }
 
-/* Before the love story she now sets a ribbon rather than the string of
-   pearls, laid right across the paper. */
 html.is-wide-phone .seam-pearls{
   height:calc(var(--sheet) * 0.21);
   background:var(--paper);
@@ -2707,49 +2489,35 @@ html.is-wide-phone .seam-pearls{
 }
 html.is-wide-phone .seam-pearls::after{
   content:""; display:block; position:absolute;
-  /* She drew this ribbon again without the round loop at its left end, and
-     the new one lies flatter: it is a quarter of the page deep where the old
-     was more than a third. It runs the full width, as she drew it, with the
-     left end carrying on off the paper, and it is set so it sits where the
-     old one sat above her love story. */
+
   left:0; right:0; top:calc(var(--sheet) * -0.0067); width:auto;
   height:calc(var(--sheet) * 0.2466);
   background:url(../img/ph-rib-story.png?v=3) no-repeat center top/100% auto;
   pointer-events:none;
 }
 
-/* The second run of pearls, which the laptop sets before the verse, has no
-   place in her telephone pages: there the gift page runs straight on. */
 html.is-wide-phone .seam-pearls.on-verse{ display:none; }
 
-/* The ribbon she drew coming down into the prelude, crossing from the white
-   page above onto the photograph. It is lifted off her sheet so the
-   photograph shows through around it. */
 html.is-wide-phone .prelude{ overflow:hidden; }
 html.is-wide-phone .prelude::after{
   content:""; position:absolute; z-index:2; pointer-events:none;
   left:0; top:0; width:40%; aspect-ratio:1300/635;
   background:url(../img/ph-rib-pre.png?v=4) no-repeat left top/100% auto;
 }
-/* and the writing sits where she set it, clear of the ribbon's tail */
+
 html.is-wide-phone .prelude-t{
   left:33%; top:9%; width:63%; z-index:3;
-  /* two wide shadows were hazing the thin strokes; one close one is enough */
+
   filter:drop-shadow(0 1px 3px rgba(20,20,18,.55));
 }
-/* The counting sits low on her page and a little right of the middle, and
-   is set larger than the laptop sets it. */
+
 html.is-wide-phone .prelude .count{ top:72%; padding-left:20%; z-index:3; }
 html.is-wide-phone .prelude .fd,
 html.is-wide-phone .prelude .count-sep{ font-size:min(6.4cqw, 96px); }
 
-/* Her counting is set plainly: the four numbers and the colons between them,
-   with no words under them. */
 html.is-wide-phone .prelude .count-l{ display:none; }
 html.is-wide-phone .prelude .count-unit{ gap:0; }
 
-/* The ribbon that lies under the questions, where she put it, with the lace
-   cut that leads into the black reply card following it. */
 .seam-ribbon{ display:none; }
 html.is-wide-phone .seam-ribbon{
   display:block; position:relative; width:100%;
@@ -2757,31 +2525,23 @@ html.is-wide-phone .seam-ribbon{
   background:var(--paper) url(../img/ph-rib-faq.png?v=2) no-repeat left -4% top/93% auto;
 }
 
-/* The questions and the verse are drawn with a hand's breadth of paper
-   either side of them. Her exports are trimmed to the writing itself, so
-   that breath is given back here. */
 html.is-wide-phone .pg-faq.cv-inset{ aspect-ratio:980/1337; background:var(--paper); }
 html.is-wide-phone .pg-faq.cv-inset .canva{
   left:11%; width:78%; top:0; height:100%; object-fit:contain;
 }
 html.is-wide-phone .pg-verse{
   background:var(--paper);
-  /* she leaves a breath of paper under the photograph before the lace */
+
   padding-bottom:calc(var(--sheet) * 0.09);
 }
 html.is-wide-phone .pg-verse .canva{
   display:block; width:90%; margin-inline:auto; height:auto;
 }
 
-/* Between her telephone pages she set a plain breath of paper, not the rule
-   and the pressed flower the laptop puts there. The band is the height she
-   drew it, read off her own separator. */
 html.is-wide-phone .seam-mark:not(.seam-pearls):not(.on-rsvp){ display:none; }
 html.is-wide-phone .seam-mark::before,
 html.is-wide-phone .seam-mark:not(.seam-pearls)::after{ content:none; }
 
-/* The one before the black reply card keeps the lace, the way she drew the
-   paper cut away above a dark page. */
 html.is-wide-phone .seam-mark.on-rsvp{
   height:max(30px, calc(var(--sheet) * 0.046));
   background-image:url(../img/sep-lace.png);
@@ -2789,49 +2549,28 @@ html.is-wide-phone .seam-mark.on-rsvp{
   background-repeat:repeat-x;
 }
 
-/* Where she wants two pages to touch, the band between them goes: the gold
-   that opens the entourage sits straight on the black of the timeline, and
-   the gift page follows the black sharing page with nothing between. */
 html.is-wide-phone .seam-euca,
 html.is-wide-phone .seam-daisy{ display:none; }
 
-/* The gold that opens the entourage is printed into her page drawing, and
-   at the size a telephone shows that drawing it goes soft. Her own gold
-   band, which is four times the size, is laid straight over it. */
 html.is-wide-phone .pg-ent{ position:relative; }
 html.is-wide-phone .pg-ent::before{
   content:""; position:absolute; z-index:2; left:0; right:0; top:0;
-  /* her export had the middle fan cut off at its own bottom edge, so the
-     band is taken from her laptop drawing instead, where the ornament is
-     whole; it is a third larger there and carries the same carving */
+
   height:calc(var(--sheet) * 0.1491);
   background:url(../img/ph-gold.png?v=6) no-repeat center top/112% auto;
   background-image:image-set(url(../img/ph-gold.webp?v=5) type("image/webp"),
                              url(../img/ph-gold.png?v=6) type("image/png"));
   pointer-events:none;
 }
-/* Her page drawing carried its own gold, which went soft at this size; that
-   band is cut off the drawing and her own, four times the size, is laid
-   across the top, with the page starting clear below it. */
+
 html.is-wide-phone .pg-ent{ padding-top:calc(var(--sheet) * 0.1927); background-color:#FFFFFF; background-image:none; }
 
-/* The top edge of these three pages is faded away on a laptop, to soften the
-   join. On a telephone that fade ate the top of the gold band and left a
-   white hair above it, where she wants the gold sitting on the black. */
 html.is-wide-phone .pg-story,
 html.is-wide-phone .pg-ent,
 html.is-wide-phone .pg-verse{
   -webkit-mask-image:none; mask-image:none;
 }
 
-/* ------------------------------------------------------------------
-   Her lace.
-
-   Where one of her pages gives way to the next, the paper is cut in a
-   scalloped eyelet and the page below shows through the holes. The lace is
-   taken off her own sheet and hung over the top of whatever follows, so
-   what shows through is the real page and not a patch of white.
-   ------------------------------------------------------------------ */
 html.is-wide-phone .lace-cut::after{
   content:""; position:absolute; left:0; right:0; z-index:4;
   height:calc(var(--sheet) * 0.0253);
@@ -2839,8 +2578,6 @@ html.is-wide-phone .lace-cut::after{
   pointer-events:none;
 }
 
-/* After the last line of the love story she leaves a breath of paper, and
-   the lace hangs from it over the photograph that follows. */
 .seam-aft-story{ display:none; }
 html.is-wide-phone .seam-aft-story{
   display:block; position:relative; z-index:6; width:100%;
@@ -2854,8 +2591,6 @@ html.is-wide-phone .seam-aft-story::after{
   pointer-events:none;
 }
 
-/* The same cut above the black sharing page and above the black reply
-   card, in place of the single wide arch the laptop uses there. */
 html.is-wide-phone .seam-arch{ height:0; }
 html.is-wide-phone .seam-arch::after{
   top:0; height:calc(var(--sheet) * 0.0253);
@@ -2878,45 +2613,27 @@ html.is-wide-phone .seam-mark.on-rsvp::after{
   pointer-events:none;
 }
 
-/* The photograph of the road is set taller on her page than the wide band
-   the laptop gives it, so the two of them read larger. */
 html.is-wide-phone #details{ aspect-ratio:442/385; overflow:hidden; }
 html.is-wide-phone #details img{
   width:100%; height:100%; object-fit:cover; object-position:50% 50%;
 }
 
-/* The love story is drawn with paper either side of the writing; her export
-   is trimmed to the writing itself, so that breath is given back. */
 html.is-wide-phone .pg-story{ background:var(--paper); }
 html.is-wide-phone .pg-story .canva{
   display:block; width:88%; margin-inline:auto; height:auto;
 }
 
-/* ------------------------------------------------------------------
-   The three photographs.
-
-   The laptop stands them side by side across the page. She sets them one
-   under the other on a telephone, each a little off centre, with a ribbon
-   falling behind them down the left.
-   ------------------------------------------------------------------ */
 html.is-wide-phone .pg-trio{
   position:relative; aspect-ratio:1500/2836; overflow:hidden;
-  /* Her export leaves a hair of white at the left where the ribbon's tail
-     was trimmed; the page is drawn a touch wider so the tail runs off the
-     edge, the way she set it. */
+
   background:var(--paper) url(../img/ph-trio.jpg?v=2) no-repeat center top/104% auto;
-  /* the lighter copy where the glass knows how to read it; the line above
-     stays as the one every glass can read */
+
   background-image:image-set(url(../img/ph-trio.webp?v=2) type("image/webp"),
                              url(../img/ph-trio.jpg?v=2) type("image/jpeg"));
 }
-/* She drew this page whole, photographs and ribbon together, so the loose
-   pieces the laptop arranges are put away and her page stands in their place. */
+
 html.is-wide-phone .pg-trio figure{ display:none; }
 
-/* The timeline, set the size she drew it: the hours reaching nearly across
-   the page, and the photograph of the tables large under them, taped at its
-   corner. The tape that sat above the black page is the one she took out. */
 html.is-wide-phone .taped-d{
   position:relative; left:auto; top:auto; transform:none;
   width:min(74%, 560px); margin-inline:auto; padding:2.4%;
@@ -2932,23 +2649,12 @@ html.is-wide-phone .time-in{
 html.is-wide-phone .time-left{ width:100%; max-width:none; }
 html.is-wide-phone .scr-time{ width:58%; margin-bottom:clamp(2.4rem,7vw,4rem); }
 html.is-wide-phone .time-list{ width:100%; margin-inline:auto; }
-/* A telephone is given the page at the width of a laptop and then shrinks
-   the whole of it to fit the glass, so a size set in rem lands on the eye
-   much smaller than it is written. Everything that has to be read on these
-   pages is therefore set as a share of the width, which shrinks with it. */
+
 html.is-wide-phone .time-row{
   grid-template-columns:45% 1fr; padding-block:1.05em;
   font-size:2.6vw;
 }
 
-/* ------------------------------------------------------------------
-   The order of the last pages.
-
-   She puts the questions before the verse from the Song of Solomon, where
-   the laptop has them the other way about. The pages are left where they
-   are in the page itself and only their order on the screen is changed,
-   so the laptop keeps the run she already settled.
-   ------------------------------------------------------------------ */
 html.is-wide-phone .leaf{ display:flex; flex-direction:column; }
 html.is-wide-phone .leaf > *{ order:0; }
 html.is-wide-phone .leaf > .pg-verse{ order:1; }
@@ -2956,8 +2662,6 @@ html.is-wide-phone .leaf > .seam-mark.on-rsvp{ order:2; }
 html.is-wide-phone .leaf > .pg-rsvp{ order:3; }
 html.is-wide-phone .leaf > .pg-end{ order:4; }
 
-/* The closing page goes back to the plain run she drew: the photograph
-   across the glass, and under it the black band with the names. */
 html.is-wide-phone .pg-end{
   position:static; aspect-ratio:auto; overflow:visible;
 }
@@ -2967,18 +2671,12 @@ html.is-wide-phone .end-shot{
   object-fit:cover; object-position:50% 50%;
 }
 
-/* The reply card is set at the size she drew it, the asking large enough to
-   read at arm's length. */
-/* The reply card is set out the way she drew it: the asking across the
-   page, then three rows with the labels ending a third of the way over and
-   the boxes running on to just short of the right edge. */
 html.is-wide-phone .pg-rsvp{ padding:5.5vw 0 7vw; }
 html.is-wide-phone .scr-rsvp{ width:34.5%; margin-left:35%; justify-self:start; }
 html.is-wide-phone .rsvp-lede{
   font-size:2.45vw; line-height:1.55; margin-top:2.6vw;
   padding-inline:13%; max-width:none; width:100%;
-  /* the laptop evens the two lines out; she breaks hers after "reply is",
-     so on a telephone the line is allowed to run full before it turns */
+
   text-wrap:wrap;
 }
 html.is-wide-phone .rsvp-find{ margin-top:3.2vw; gap:2.8vw; }
@@ -2988,9 +2686,7 @@ html.is-wide-phone .rsvp-find .row{
 html.is-wide-phone .rsvp-find .search{ width:42vw; }
 html.is-wide-phone .row,
 html.is-wide-phone .rsvp-party{
-  /* Three parts, not two: the words sit in the first and the field in the
-     middle one, so the field, the button and the notes under them all
-     stand on the middle of the page rather than a little to its right. */
+
   grid-template-columns:1fr 52.5% 1fr; column-gap:2%;
 }
 html.is-wide-phone .rsvp-party{ row-gap:3vw; margin-top:3vw; }
@@ -3007,14 +2703,7 @@ html.is-wide-phone .pg-rsvp .cta{ font-size:1.75vw; height:auto; padding:.9em 1.
 html.is-wide-phone .pg-rsvp .hint,
 html.is-wide-phone .pg-rsvp .text-cta{ font-size:1.8vw; }
 html.is-wide-phone .guests{ gap:2.2vw; font-size:2.2vw; }
-/* The three columns are set where she measured them: the words at the left
-   edge, the first name a good third across, the second two thirds. */
-/* The last of the three columns was whatever was left over, and what was
-   left over was narrower than an address, so the second pair of details ran
-   off the edge of the glass and sat out of line with everything else. The
-   two pairs are given a half of the room each now, and the writing that is
-   set against them is centred in its own half, so they stand level with one
-   another and with the mark. */
+
 html.is-wide-phone .end-bar{
   position:static; display:grid;
   grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);
@@ -3022,9 +2711,7 @@ html.is-wide-phone .end-bar{
   padding:4.4vw 4.2%;
 }
 html.is-wide-phone .end-who{ justify-self:center; }
-/* The grid column this sits in takes its width from the picture, so a width
-   given as a share of that column would chase its own tail. It is set
-   against the width of the glass instead, at the size she drew it. */
+
 html.is-wide-phone .end-t{
   position:static; width:17.5vw; height:auto; justify-self:start;
 }
@@ -3034,9 +2721,6 @@ html.is-wide-phone .end-n{ font-size:2.2vw; font-weight:700; }
 html.is-wide-phone .end-c{ font-size:1.95vw; }
 html.is-wide-phone .end-mark{ display:none; }
 
-/* ------------------------------------------------------------------
-   Seeing a photograph properly.
-   ------------------------------------------------------------------ */
 .can-look{ cursor:zoom-in; }
 .can-look:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
 
@@ -3055,8 +2739,7 @@ body.is-looking{ overflow:hidden; }
   overflow:hidden;
   touch-action:none;
 }
-/* the one before, the one in hand, the one after: a rail three frames
-   wide that carries the finger's own movement */
+
 .look-rail{
   position:absolute; top:0; left:0; height:100%; width:300%;
   display:flex; will-change:transform;
@@ -3093,15 +2776,10 @@ body.is-looking{ overflow:hidden; }
   font-family:var(--deck); font-size:.82rem; letter-spacing:.14em;
 }
 
-/* On a telephone the page is drawn at the width of a laptop and shrunk,
-   so anything meant for a fingertip has to be written larger to land the
-   same size on the glass. */
 html.is-wide-phone .look-x{ width:9vw; height:9vw; font-size:5vw; top:3vw; right:3vw; }
 html.is-wide-phone .look-go{ width:10vw; height:10vw; margin-top:-5vw; font-size:5.4vw; }
 html.is-wide-phone .look-n{ font-size:2.2vw; bottom:3vw; }
 
-/* The three photographs on her telephone page are printed into the page,
-   so a place to tap is laid over each of them. */
 .trio-taps{ display:none; }
 html.is-wide-phone .trio-taps{ display:block; }
 html.is-wide-phone .trio-tap{
@@ -3113,32 +2791,18 @@ html.is-wide-phone .trio-tap.t1{ left:31.6%; top:2.4%;  width:44.9%; height:27.0
 html.is-wide-phone .trio-tap.t2{ left:22.2%; top:31.6%; width:62.8%; height:35.4%; }
 html.is-wide-phone .trio-tap.t3{ left:33.7%; top:69.3%; width:42.8%; height:27.1%; }
 
-/* A breath of paper before the rose that opens the notes. */
 html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); background:var(--paper); }
 
-/* ==================================================================
-   The laptop view, drawn from her landscape pages
-   ------------------------------------------------------------------
-   Everything below is for a real wide screen only. The telephone is
-   drawn at the width of a laptop and shrunk, so it answers the same
-   width queries; `html:not(.is-wide-phone)` is what keeps the phone
-   out, and nothing here reaches it.
-   ================================================================== */
 @media (min-width:60em){
 
-  /* Our Wedding: her page entire -- the silk, the two taped photographs
-     and the lettering are all in her drawing now, so the photographs the
-     page used to lay over it are no longer needed. */
   html:not(.is-wide-phone) .pg-details.cv-inset{ aspect-ratio:auto; }
   html:not(.is-wide-phone) .pg-details.cv-inset .canva.cv-wed{
     position:static; left:auto; top:auto; width:100%;
   }
   html:not(.is-wide-phone) .pg-details .ov-det{ display:none; }
-  /* the two pills are drawn on her page; these sit exactly over them and
-     carry the links, so the page shows her buttons and they work */
+
   html:not(.is-wide-phone) .pg-details .ov-maps{ top:74.2%; height:4.85%; }
-  /* her drawn pills have been lifted off the page: these are the buttons
-     now, set in ink so they are not read past on all that white */
+
   html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn{
     border:1.5px solid var(--ink); background:var(--ink); color:var(--paper);
     box-shadow:none; border-radius:999px;
@@ -3147,8 +2811,7 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
   html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn:hover{
     box-shadow:none; transform:none; background:#000; border-color:#000;
   }
-  /* drawn up beside each other, and the pair centred on 28.88% of the
-     page, which is where the address above is centred */
+
   html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn:first-child{
     left:18.12%; width:10.60%;
   }
@@ -3156,30 +2819,20 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
     left:30.22%; width:9.42%;
   }
 
-  /* the silk that crosses the countdown */
   html:not(.is-wide-phone) .ov-rib{
     display:block; position:absolute; z-index:3; pointer-events:none;
     height:auto;
   }
   html:not(.is-wide-phone) .ov-rib-pre{ left:-9.6%; top:4.2%; width:50.5%; }
 
-  /* her lettering sits a little down the page, clear of the bar that
-     follows the reader down the screen */
-  /* her lettering stands where she set it, to the right of the silk's
-     tail, and the counting a little higher up the blanket */
   html:not(.is-wide-phone) .prelude-t{ left:32.66%; top:11.50%; width:55.40%; }
   html:not(.is-wide-phone) .prelude .count{ top:75.5%; }
 
-  /* Our Love Story: the gold frame and its photograph are in her page */
   html:not(.is-wide-phone) .pg-story .ov-story{ display:none; }
   html:not(.is-wide-phone) .pg-story{ background:#FFFFFF; background-image:none; }
 
-  /* Our Entourage: the gold crown, the lilies, and the groom's side on
-     the left, all as she drew them */
   html:not(.is-wide-phone) .pg-ent{ background:#FFFFFF; background-image:none; }
 
-  /* the gift page and the verse page: her drawings carry the photographs,
-     the lettering and the code, so the pieces laid over them come off */
   html:not(.is-wide-phone) .pg-gift .ov-g1,
   html:not(.is-wide-phone) .pg-gift .ov-g2,
   html:not(.is-wide-phone) .pg-gift .ov-qr,
@@ -3187,9 +2840,6 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
   html:not(.is-wide-phone) .pg-verse .ov-song{ display:none; }
   html:not(.is-wide-phone) .pg-verse{ background:#FFFFFF; background-image:none; }
 
-  /* The three photographs: her page itself, silk and all, rather than
-     three pictures laid out to look like it. The taps that open each
-     photograph sit over them, unseen. */
   html:not(.is-wide-phone) .pg-trio{
     aspect-ratio:1600/933; padding:0;
     background:#FFFFFF url(../img/lap-trio.jpg?v=1) center/100% 100% no-repeat;
@@ -3206,11 +2856,6 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
   html:not(.is-wide-phone) .ov-rib-trio{ display:none; }
 }
 
-/* The reply, on her black card
-   ------------------------------------------------------------------
-   She sets this page dark, with the daisy lace along its top, exactly
-   as the telephone already shows it. Only the laptop is changed here;
-   the telephone has its own rules further up and is left alone. */
 @media (min-width:60em){
 
   html:not(.is-wide-phone) .seam-mark.on-rsvp{ display:none; }
@@ -3224,8 +2869,7 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
     height:4.36cqw; pointer-events:none;
     background:url(../img/ph-lace.png?v=3) repeat-x left top/auto 100%;
   }
-  /* her reply heading is drawn in dark ink for a pale page; on the black
-     card it is turned about so it reads white */
+
   html:not(.is-wide-phone) .scr-rsvp{ filter:invert(1); }
   html:not(.is-wide-phone) .pg-rsvp .rsvp-lede,
   html:not(.is-wide-phone) .pg-rsvp .field-label,
@@ -3240,23 +2884,10 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
   html:not(.is-wide-phone) .pg-rsvp :focus-visible{ outline-color:#fff; }
 }
 
-/* Her pages run one into the next
-   ------------------------------------------------------------------
-   In her film the pages meet without any rule, flower or band between
-   them. The only thing she sets between pages is the daisy lace, and
-   she hangs it from the top of three pages: the two photographs that
-   fill the page, and the one where guests send theirs. So on a laptop
-   every seam comes off and the lace is given back where she drew it.
-   The telephone keeps its own seams, which she has already approved. */
 @media (min-width:60em){
 
   html:not(.is-wide-phone) .seam{ display:none; }
 
-  /* Two separators she keeps: the row of pearls before the love story and
-     before the couple's verse, where two pale pages meet and their
-     writing would otherwise run together. Everywhere else a band of lace
-     or a change of ground already parts the pages, and those she wants
-     to touch. */
   html:not(.is-wide-phone) .seam-pearls{ display:grid; }
 
   html:not(.is-wide-phone) #details,
@@ -3272,12 +2903,6 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
   }
 }
 
-/* The top of a page is not softened away
-   ------------------------------------------------------------------
-   Three pages were given a gentle fade along their top edge, which on
-   a laptop washes out the first band of the drawing -- her gold crown
-   above all. She wants the pages to meet, so the fade comes off and
-   each page begins at full strength where the one before it ends. */
 @media (min-width:60em){
   html:not(.is-wide-phone) .pg-story,
   html:not(.is-wide-phone) .pg-ent,
@@ -3286,37 +2911,14 @@ html.is-wide-phone .note-page{ padding-top:calc(var(--sheet) * 0.035); backgroun
   }
 }
 
-/* The silk on the frequently-asked page, and the woods at the edges
-   ------------------------------------------------------------------
-   Her page is 16:9 and the silk runs off its left side; in her own file
-   that side is the edge of the screen, so it reads as leaving the frame.
-   A laptop lays her page inside a sheet with lace down each side, so the
-   same run-off ended on a hard upright line in mid-air. The last of it is
-   given to white instead, and the band drifts out rather than being cut.
-
-   The page also keeps a narrow strip at each side so the scrollbar's
-   arrival never shifts the writing. Against the woods those strips read
-   as a white frame, so while the envelope is sealed the strips are given
-   a still of the same woods. */
 @media (min-width:60em){
 }
 
 html.is-sealed{ background:#17210F; }
 
-/* The page keeps a narrow strip at each side so that the writing never
-   shifts when the scrollbar comes and goes. While the envelope is on the
-   screen those strips are given up, because the woods must reach the
-   glass and there is nothing to scroll behind them anyway; they are taken
-   back the moment the envelope leaves and the pages take over. */
 html.is-overture{ scrollbar-gutter:auto; }
 html.is-wide-phone #overture{ background-image:url(../img/forest-first.jpg); }
 
-/* The in-between width: a tablet held upright, or a window not opened full
-   ------------------------------------------------------------------
-   Narrower than a laptop but wider than a telephone, the page shows its own
-   writing rather than her drawings of the pages. Three of those pages are
-   white in her design and were coming up on the crumpled paper, so here
-   they are given her white ground too. */
 @media (max-width:59.99em){
   html:not(.is-wide-phone) .pg-story,
   html:not(.is-wide-phone) .pg-ent,
@@ -3326,27 +2928,11 @@ html.is-wide-phone #overture{ background-image:url(../img/forest-first.jpg); }
   }
 }
 
-/* ==================================================================
-   Taps, colours and sizes she found wanting
-   ------------------------------------------------------------------ */
-
-/* A finger has no hover. On a touch screen the first tap was being spent
-   lighting the button up -- and the lift that came with it slid the button
-   out from under the thumb, so the tap landed on nothing and a second one
-   was needed. Where there is no hover, the button stays where it is. */
 @media (hover:none){
   .mapbtn:hover{ transform:none; box-shadow:none; }
 }
 html.is-wide-phone .ov-maps .mapbtn:hover{ transform:none; box-shadow:none; }
 
-/* Her drawn buttons are a thin band on the telephone page, so the part that
-   answers a thumb is grown above and below without moving the writing: the
-   padding reaches out, the negative margin puts the box back where she drew
-   it. */
-/* The room for a thumb is given by a reach that is not drawn, rather than by
-   padding: padding was being added to the button's own height and the pill
-   came out a third taller than the one she drew, with the lettering adrift
-   in the middle of it. */
 html.is-wide-phone .ov-maps .mapbtn{
   padding-block:0; margin-block:0;
   -webkit-tap-highlight-color:transparent;
@@ -3355,9 +2941,6 @@ html.is-wide-phone .ov-maps .mapbtn::before{
   content:""; position:absolute; left:0; right:0; top:-2.2vw; bottom:-2.2vw;
 }
 
-/* The photograph she drew inside the gold frame on the love story page opens
-   like every other one. The button is laid exactly over the picture, which
-   sits in a different place in her telephone page and her laptop page. */
 .sto-tap{ display:none; }
 html.is-wide-phone .pg-story .sto-tap{
   display:block; position:absolute; z-index:3; padding:0; border:0;
@@ -3375,10 +2958,6 @@ html.is-wide-phone .pg-story .sto-tap:focus-visible,
   }
 }
 
-/* The reply card on the telephone is black, and the names and the count of
-   seats were still being written in ink, which on black is no writing at
-   all. They are given the paper's own colour, and the names the size of the
-   words beside them. */
 html.is-wide-phone .pg-rsvp .seats,
 html.is-wide-phone .pg-rsvp .seats-n,
 html.is-wide-phone .pg-rsvp .guest-n{ color:#F2F1EC; }
@@ -3392,12 +2971,6 @@ html.is-wide-phone .pg-rsvp .reply label{
   padding:1.15vw .7vw 1.05vw calc(.7vw + .12em);
 }
 
-/* Two things on the reply card were being centred on the whole page while
-   everything else was centred on the column her fields stand in, so the
-   "find my invitation" button sat to the left of its own field and the
-   notes beneath sat to the left of the rest. They are brought onto the same
-   middle as the fields: the column runs from 35% to 87.5%, so its middle is
-   61.25% across. */
 html.is-wide-phone .rsvp-find > .cta,
 html.is-wide-phone .rsvp-party > .cta{
   justify-self:center; margin-left:0; transform:none;
@@ -3409,15 +2982,6 @@ html.is-wide-phone .pg-rsvp > .text-cta{
 html.is-wide-phone .rsvp-party .seats,
 html.is-wide-phone .rsvp-party > .hint{ justify-self:center; text-align:center; }
 
-/* ------------------------------------------------------------------
-   The photographs she drew into her pages
-   ------------------------------------------------------------------
-   On the telephone and on the laptop the pages are her own drawings, so
-   the photographs in them are paint, not pictures a finger can reach.
-   Over each one sits a button with nothing in it, cut to the same
-   rectangle, so every photograph on the invitation opens the same way.
-   The rectangles were measured against her drawings themselves, which is
-   why the two views carry different numbers. */
 .art-tap{ display:none; }
 
 html.is-wide-phone .art-tap,
@@ -3433,10 +2997,6 @@ html.is-wide-phone .tap-gift-a{ left: 6.83%; top:63.21%; width:38.99%; height:28
 html.is-wide-phone .tap-gift-b{ left:51.47%; top:67.42%; width:37.95%; height:27.38%; }
 html.is-wide-phone .tap-verse { left: 9.64%; top: 4.52%; width:33.26%; height:76.67%; }
 
-/* Her telephone drawing of the love story page is set in from the edge of
-   the page, so the frame's picture is not where it falls in the drawing:
-   the drawing starts 9.25% across and is 81.5% of the page wide, and the
-   button is laid on the picture through that. */
 html.is-wide-phone .pg-story .sto-tap{
   left:37.83%; top:17.86%; width:24.24%; height:21.60%;
 }
@@ -3453,57 +3013,21 @@ html.is-wide-phone .pg-story .sto-tap{
   html:not(.is-wide-phone) .tap-verse { left:12.25%; top: 7.44%; width:32.94%; height:77.44%; }
 }
 
-/* ------------------------------------------------------------------
-   The pearl, brought onto the envelope's own middle
-   ------------------------------------------------------------------
-   The pearl, their names and the hand under them were all set a little to
-   the left of the envelope -- about seven parts in six hundred, which the
-   eye reads as a seal that is not quite in the middle. The envelope she
-   drew has its fold dead centre, so the three are moved onto that centre:
-   the paper runs from 115 to 795.6 across the face and its middle is
-   45.33% of the way along. */
 .pearl{ left:43.455%; }
 .env-sheet .env-caps{ left:31.646%; }
 .env-sheet .env-script{ left:30.891%; }
 
-/* ------------------------------------------------------------------
-   A photograph opened on a laptop, shown whole
-   ------------------------------------------------------------------
-   The frame was asking for all of its parent's height while standing as a
-   centred item, and a height asked for that way is never settled, so the
-   photograph's own "no taller than nine tenths of the frame" had nothing
-   to measure against. On a laptop, where the glass is wide and shallow,
-   that left tall photographs running off the top and the bottom -- they
-   looked as though they had opened already zoomed in. The frame is pinned
-   to the four edges instead, which settles its height, and every
-   photograph comes up whole again. */
 .look-frame{ position:absolute; inset:0; }
 
-/* A picture standing inside a grid is given a least size of its own,
-   taken from the picture itself, and that least size outranks the
-   "no taller than this" it was given -- which is why a tall photograph
-   still ran off a shallow laptop frame. The least size is waived, and the
-   limit is obeyed. */
 .look-pic{ min-width:0; min-height:0; }
 
-/* The lilies are brought a little to the left so the lower bloom sits
-   against the envelope rather than hanging off its edge into the woods.
-   Four parts in a hundred of the envelope's width, which she chose from
-   four she was shown. */
 .env-lily{ left:57.88%; }
 
-/* The name stands over the pair of answers it belongs to, so it is set on
-   their middle rather than at the left edge of the column. */
 html.is-wide-phone .pg-rsvp .guest-n{ text-align:center; }
 @media (min-width:60em){
   html:not(.is-wide-phone) .guest-n{ text-align:center; }
 }
 
-/* On a laptop her FAQ page was being set inside the sheet with a hand's
-   breadth of white all round, so the ribbon she drew running off the left
-   edge stopped short of the lace. The page is given her drawing's own
-   shape and the drawing fills it, edge to edge, as it does on her other
-   laptop pages. */
 @media (min-width:60em){
   html:not(.is-wide-phone) .pg-faq.cv-inset{ aspect-ratio:1600/900; }
   html:not(.is-wide-phone) .pg-faq.cv-inset .canva.cv-faq{
@@ -3511,17 +3035,10 @@ html.is-wide-phone .pg-rsvp .guest-n{ text-align:center; }
   }
 }
 
-/* and the sheet keeps the width it will have once the envelope is gone, so
-   its lace edge never steps as the letter takes over */
 html.is-overture:not(.is-wide-phone) #suite{
   --sheet: min(calc(0.8 * (100vw - 2 * var(--sbw, 0px))), 200svh);
 }
 
-/* The falling leaves are many -- a hundred and more across the whole
-   letter -- and a leaf goes on falling whether or not anybody can see it.
-   Every one of them was asking the glass to redraw it, all the way down
-   the page, which is what made the scrolling heavy. A page's leaves now
-   stand still until that page is in sight. */
 .drift-in:not(.is-adrift) .drift-leaf,
 .drift-in:not(.is-adrift) .drift-leaf > span,
 .drift-over:not(.is-adrift) .drift-leaf,
@@ -3529,79 +3046,27 @@ html.is-overture:not(.is-wide-phone) #suite{
   animation-play-state:paused;
 }
 
-/* The pearl itself is painted into her drawing of the envelope; the button
-   and the beat that rings out of it are laid over it. They were set on the
-   point of the fold, which is a little below and to the right of where she
-   drew the pearl, so the ring came out around the pearl rather than from
-   it. The button is moved onto the pearl she drew -- measured from the
-   drawing: 34.7 across, its middle five and a half to the left and eleven
-   above where the button stood -- and widened to the pearl's own size, so
-   the beat spreads from the middle of the thing a thumb is aiming at. */
 .pearl{ left:42.564%; top:57.653%; width:5.10%; }
 
-/* ------------------------------------------------------------------
-   The laptop's side band
-
-   A band of her lace ran down both sides of the sheet on a laptop, and
-   the pages were held in from the edges to make room for it. She asked
-   for that band to go, so the room it was given goes with it and her
-   pages run the full width of the sheet. The telephone and the tablet
-   never had it; there the pages already run edge to edge.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
   html:not(.is-wide-phone) #suite{ padding-inline:0; }
   html:not(.is-wide-phone) #suite::before,
   html:not(.is-wide-phone) #suite::after{ content:none; }
 }
 
-/* The grey table the sheet was laid on. She asked for it to go on a laptop,
-   so the glass is the same white as her pages and the sheet has no edge of
-   its own any more. The telephone and the tablet never showed it: there the
-   sheet is as wide as the glass. */
 @media (min-width:60em){
   html:not(.is-wide-phone) body:not(.is-wall){ background:var(--paper); }
 }
 
-/* ------------------------------------------------------------------
-   The sheet runs the whole width of the glass
-
-   On a telephone her pages are brought up until only the white of the
-   page is left and the lace at its edge is outside the glass. She asked
-   for the laptop to be the same, so the sheet is no longer a narrower
-   page laid in the middle: it is as wide as the glass itself.
-
-   100vw is the width with the two scroll gutters already taken off,
-   which is exactly the width of the page beneath. While the envelope is
-   showing those gutters are given up so the forest can reach the glass,
-   and 100vw grows by both of them; the sheet is told their width so it
-   keeps the one measure across the handover and her paper does not step.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
-  /* Both gutters were being kept, one on each side, so a hairline of white
-     was left down the left even when her page was a photograph. On a laptop
-     only the one the scrollbar itself sits in is kept now, and the pages
-     begin at the very edge of the glass. */
+
   html:not(.is-wide-phone){ scrollbar-gutter:auto; }
 
   html:not(.is-wide-phone) #suite{ --sheet:100%; width:100%; margin-inline:0; }
 
-  /* While the envelope is showing there is no scrollbar at all, so the page
-     beneath is one scrollbar wider than it will be the moment the letter is
-     being read. That width is given back as room on the right, so the sheet
-     keeps one measure across the handover and her paper does not step. */
   html.is-overture:not(.is-wide-phone) body{ padding-right:var(--sbw, 0px); }
 }
 
-/* ------------------------------------------------------------------
-   Our Timeline, as she has now drawn it for a telephone
-
-   She set this page again: the hours stand further apart, the block sits
-   lower on the page, and the picture under it is her painted drawing of
-   the tables rather than the photograph. Her page is given whole, the way
-   her other telephone pages are, and the laid-out words and the taped
-   photograph that were drawn for a laptop step aside here. The drawing
-   can still be pressed: the photograph of that same place opens from it.
-   ------------------------------------------------------------------ */
 html.is-wide-phone .pg-time{
   position:relative;
   aspect-ratio:2430/4320;
@@ -3623,17 +3088,6 @@ html.is-wide-phone .time-tap{
 }
 html.is-wide-phone .time-tap:focus-visible{ outline:2px solid #EDECE6; outline-offset:2px; }
 
-/* ------------------------------------------------------------------
-   The writing stops growing with the page
-
-   Her pages now run the whole width of the glass, and everything written
-   in them grew by a quarter with it, which read like a magnifying glass
-   had been laid over the invitation. The words are pinned back to the
-   size they had when her pages were narrower, and the pieces of her
-   handwriting that stand on a photograph rather than on one of her
-   drawings are pinned with them. Each keeps its own middle, so nothing
-   slides sideways as it stops growing.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
   html:not(.is-wide-phone) .land-scr{
     left:39.72%; transform:translateX(-50%);
@@ -3653,41 +3107,15 @@ html.is-wide-phone .time-tap:focus-visible{ outline:2px solid #EDECE6; outline-o
   }
 }
 
-/* ------------------------------------------------------------------
-   Her name written on, not printed
-
-   She asked for the line across the first photograph to be written on
-   rather than simply there, and for a lighter hand: the outline that was
-   thickening every stroke is gone from her drawing, and the writing is
-   uncovered from left to right in small steps, the way the names on the
-   envelope are.
-   ------------------------------------------------------------------ */
-/* The watching that reveals the rest of the page cannot be used here: a
-   thing clipped to nothing is never counted as being in view, so it was
-   never let go of. The writing begins instead the moment the pages are
-   lit, which is the moment the reader first sees this one. */
-/* It used to begin the moment the pages were lit -- but that is while her
-   paper is still flying over this one, so by the time anybody looked the
-   writing was long since finished and nothing was ever seen of it. The
-   element is kept whole now and merely held back by its own faintness, which
-   the watcher can see past, and the writing runs when the page itself comes
-   into view. */
 #suite.is-lit .land-scr.js-reveal.armed{
   opacity:0; transform:translateX(-50%); transition:opacity .25s ease;
 }
 #suite.is-lit .land-scr.js-reveal.armed.seen{ opacity:1; transform:translateX(-50%); }
-/* and not until the envelope is out of the way: the page is behind the flying
-   paper the whole time, so the watcher counts it as in view long before
-   anybody can actually see it */
+
 html:not(.is-overture) #suite.is-lit .land-scr.js-reveal.armed.seen{
   animation:writeknot 2.6s steps(26) .1s both;
 }
-/* The page is behind the flying paper the whole time the envelope is on
-   the glass, so the watcher counts the line as seen and faded it in while
-   nobody could look at it -- and the whole sentence was already standing
-   there when the paper cleared. It is held at the first stroke of the
-   animation until the envelope is gone, so the writing is always watched
-   from its beginning. */
+
 html.is-overture #suite.is-lit .land-scr.js-reveal.armed.seen{
   clip-path:polygon(0% 0%, 0% 0%, 0% 128.7%, 0% 128.7%, 0% 100%, 0% 100%);
 }
@@ -3702,26 +3130,8 @@ html.is-wide-phone #suite.is-lit .land-scr.js-reveal.armed.seen{ transform:none;
   #suite.is-lit .land-scr.js-reveal.armed.seen{ animation:none; opacity:1; }
 }
 
-/* ------------------------------------------------------------------
-   Her drawn pages stop growing
-
-   The pages that are one drawing from her own hand carry their words
-   inside the picture, so a page grown wider grows the words with it. She
-   asked for them to stop a little past where they used to be: they hold
-   at seventeen hundred and stand in the middle of the sheet, which is the
-   same white, so no edge shows. The photographs and the black pages are
-   left running the whole width, as she wants them.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
-  /* Only the pages she drew with a margin of their own can be held in. On
-     the others the drawing runs off the edge of her own file -- the gold
-     and the lilies on the entourage reach all four sides, the silk on the
-     questions enters from the left, the silk and the photographs on the
-     wedding page leave on the right, her writing on the gift page is cut
-     at the top -- and the moment such a page stops short of the screen
-     those ends stand in the middle of white paper looking severed. Those
-     run the whole way across, where the ends land on the edge of the
-     screen as she drew them. */
+
   html:not(.is-wide-phone) .pg-letter.has-canva,
   html:not(.is-wide-phone) .pg-story.has-canva,
   html:not(.is-wide-phone) .pg-verse.has-canva,
@@ -3731,14 +3141,6 @@ html.is-wide-phone #suite.is-lit .land-scr.js-reveal.armed.seen{ transform:none;
   }
 }
 
-/* ------------------------------------------------------------------
-   Her ribbon before the love story and before the verse, on a laptop
-
-   She drew the same ribbon for these two joins on a laptop as the one she
-   set on the telephone, so the row of pearls gives way to it. The ribbon
-   is laid across the full width of the sheet and sits a hair above the
-   join, with the paper showing through around it.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
   html:not(.is-wide-phone) .seam-pearls{
     display:block; position:relative; overflow:visible;
@@ -3757,46 +3159,16 @@ html.is-wide-phone #suite.is-lit .land-scr.js-reveal.armed.seen{ transform:none;
   }
 }
 
-/* ---------------------------------------------------------------------
-   The letter waits its turn
-   ---------------------------------------------------------------------
-   While the envelope is still shut there is nothing in the letter anybody
-   can see, and every picture asked for now is a picture the film behind
-   the envelope does not get: the trees stood still for a good twenty
-   seconds while the pages quietly helped themselves to the line. So the
-   letter is held back -- not hidden, held: it keeps the width it will
-   have, so the paper's edge never steps -- and it is let go the moment
-   the trees are drifting, or the moment the envelope is opened, whichever
-   comes first. By the time anybody sees a page, its pictures are there. */
 html.is-overture:not(.is-warm) #suite{ content-visibility:hidden; }
 
-/* ---------------------------------------------------------------------
-   No rule across the separators
-   ---------------------------------------------------------------------
-   Each separator used to be a hairline right across the page with a small
-   flower sitting on it. Her own ribbons stand on their own and the line
-   only cuts across them, so the line is gone and the motif is left to
-   carry the join by itself. */
 .seam-mark::before{ content:none; }
 
-/* ---------------------------------------------------------------------
-   The curve into Our Timeline
-   ---------------------------------------------------------------------
-   The three photographs end and the dark page begins, and the two met along
-   a ruled line right across the glass. The join is given the same arch as
-   her other joins: the paper sweeps down over the dark page and an arc is
-   cut out of the middle of it, so the dark comes up in a dome rather than
-   stopping dead. */
 .pg-time{ position:relative; }
 .pg-time::before{
   content:''; position:absolute; left:0; right:0; top:-1px; z-index:1;
   height:calc(max(34px, var(--sheet) * 0.062) + 1px);
   background:var(--paper);
-  /* The arc is cut with a round gradient, and a gradient that turns from
-     nothing to everything inside a fifth of a percent turns on a single row
-     of pixels, which on a screen this wide reads as a ragged edge. The turn
-     is given a whole percent to happen in, which is a pixel or two of soft
-     edge and reads as a drawn line. */
+
   -webkit-mask-image:radial-gradient(72% 100% at 50% 100%,
     rgba(0,0,0,0) 0 98.6%, rgba(0,0,0,.5) 99.1%, #000 99.7%);
   mask-image:radial-gradient(72% 100% at 50% 100%,
@@ -3804,42 +3176,15 @@ html.is-overture:not(.is-warm) #suite{ content-visibility:hidden; }
   pointer-events:none;
 }
 
-/* Her tape over the reception photograph was drawn at a slant of about
-   seventeen degrees. She would like it lying flat, so it is turned back by
-   that much -- measured off the drawing, not guessed. */
 .pg-time .tape{
   left:50%; right:auto;
   transform:translate(-50%, -50%) rotate(15.2deg);
 }
 
-/* The space she asked for is between her gold and her script, and it is in
-   the drawing itself now, so the page needs none above it. */
-
-/* ---------------------------------------------------------------------
-   The script on Our Story, Your Version
-   ---------------------------------------------------------------------
-   It is held in the middle of its own column by being moved back half its
-   width -- and the watcher that fades things in as they arrive sets the
-   movement back to none the moment it has arrived, which let the script
-   slide right and sit across her writing. It is told to keep the half-width
-   step in both states. The same care is taken of her name on the first page
-   a few rules above. */
 html:not(.is-wide-phone) body:not(.is-wall) .pv-scr.js-reveal.armed,
 html:not(.is-wide-phone) body:not(.is-wall) .pv-scr.js-reveal.armed.seen{ transform:translateX(-50%); }
 body.is-wall .pv-scr{ transform:none; }
 
-/* ---------------------------------------------------------------------
-   Writing on her two lines, one after the other
-   ---------------------------------------------------------------------
-   A plain left-to-right wipe writes both lines at once, so "Ma. Rhea" and
-   "are tying the knot!" arrive together. Her two lines slant, and they
-   overlap each other's rows, so no flat edge can part them -- but a slanted
-   one can. The line that parts them was measured off her own drawing: the
-   letters fall into two clean groups either side of y = -0.355x + 405 in a
-   1200 x 315 raster, which is 128.7% down the left edge and 0% at 95.1%
-   across. The clip is a six-cornered shape whose corners walk that line:
-   first the top half is written from left to right, the pen lifts for a
-   moment, then the bottom half follows. */
 @keyframes writeknot{
   0%{   clip-path:polygon(0% 0%, 0% 0%, 0% 128.7%, 0% 128.7%, 0% 100%, 0% 100%); }
   42%{  clip-path:polygon(0% 0%, 82% 0%, 82% 17.8%, 0% 128.7%, 0% 100%, 0% 100%); }
@@ -3847,17 +3192,6 @@ body.is-wall .pv-scr{ transform:none; }
   100%{ clip-path:polygon(0% 0%, 102% 0%, 102% 0%, 102% 0%, 102% 100%, 0% 100%); }
 }
 
-/* ------------------------------------------------------------------
-   The spaces inside her photo-upload page
-
-   Everything in this page is measured against the page itself, so on a
-   wide screen her gaps grew while the writing was held back by a cap:
-   beside her code the gap came out at seventy-six pixels against writing
-   of twenty, which is what she saw. The gaps and the code are now held
-   back by the same measure as the writing, so the block keeps the shape
-   she drew. The page itself still runs the whole way across, so her
-   lettering and the lace stay where they are.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
   html:not(.is-wide-phone) .pv-qr{ width:min(19.13cqw, 243.9px); }
   html:not(.is-wide-phone) .pv-qr{ margin-top:min(4.00cqw, 51px); }
@@ -3868,13 +3202,6 @@ body.is-wall .pv-scr{ transform:none; }
   html:not(.is-wide-phone) .pv-text .pv-lede{ max-width:min(100%, 700px); }
 }
 
-/* ------------------------------------------------------------------
-   The name on the reply card
-
-   The words beside the box said the same as the box itself, so they are
-   taken off the page -- kept where a reader that speaks the page can
-   still find them -- and the box stands in the middle on its own.
-   ------------------------------------------------------------------ */
 .rsvp-find .row > .field-label{ display:none; }
 .rsvp-find .row > .search{ grid-column:1; justify-self:stretch; width:100%; max-width:none; }
 @media (min-width:60em){
@@ -3888,19 +3215,6 @@ html.is-wide-phone .rsvp-find .row{
   justify-content:center; column-gap:0;
 }
 
-/* ------------------------------------------------------------------
-   Her stems carry on into the lace
-
-   Where a page of hers ends in stems -- the lilies below the entourage,
-   the dried stalks below the letter -- the lace that follows used to cut
-   them off dead at its top edge. They now carry on down through the white
-   of the lace and stop where the black begins, because the lace's own
-   shape is used as the stencil: the stems are painted over the band and
-   then cut to the cloth, so nothing of them crosses a scallop's edge.
-   Each strip is built from the last row of her own drawing, so every stem
-   keeps its place, its width and its colour, and each fades as it goes,
-   the way a stem does.
-   ------------------------------------------------------------------ */
 .pv-stems, .det-stems{ display:none; }
 
 @media (min-width:60em){
@@ -3910,8 +3224,7 @@ html.is-wide-phone .rsvp-find .row{
     height:calc(4.36cqw + 6px); pointer-events:none;
     background-repeat:no-repeat; background-position:left top;
     background-size:100% 100%;
-    /* two stencils: the paper's own last few millimetres, where the stem is
-       simply itself, and the lace below it, where only the cloth shows it */
+
     -webkit-mask-image:linear-gradient(#000,#000), url(../img/ph-lace-mask.png?v=2);
             mask-image:linear-gradient(#000,#000), url(../img/ph-lace-mask.png?v=2);
     -webkit-mask-size:100% 6px, auto 4.36cqw;
@@ -3926,16 +3239,12 @@ html.is-wide-phone .rsvp-find .row{
   html:not(.is-wide-phone) .on-ent + .pg-pv::after{
     background-image:url(../img/st-laptop-ent.png?v=3);
   }
-  /* and the single stalk that comes down out of the questions */
+
   html:not(.is-wide-phone) .pg-rsvp::after{
     background-image:url(../img/st-laptop-faq.png?v=3);
   }
 }
 
-/* The stems are laid on the lace itself, not on the page below it, so that
-   they are drawn after the cloth and sit on its white. They are cut to a
-   stencil pulled a hair inside the lace, so no part of a stem can fall in
-   the holes of the pattern or past the scallop on to the black. */
 html.is-wide-phone .seam-arch::before{
   content:""; position:absolute; left:0; right:0; top:0; z-index:2;
   height:calc(var(--sheet) * 0.0253 + 6px); margin-top:-7px; pointer-events:none;
@@ -3960,27 +3269,8 @@ html.is-wide-phone .seam-arch:not(.on-ent)::before{
 }
 html.is-wide-phone .seam-arch::after{ z-index:1; }
 
-/* ------------------------------------------------------------------
-   A little air in the room.
-
-   The flowers and the ribbons the site lays out itself are given a slow
-   drift, the way a cut stem moves when a door is opened somewhere else in
-   the house. Each one turns by rather less than a degree, about the point
-   where it is held -- a flower about its foot, a hanging ribbon about the
-   place it is pinned -- so nothing shifts out of its setting and the stems
-   that run down into the lace stay where they meet it. The turn is written
-   with the rotate property of its own rather than transform, so the
-   placing each piece already carries is left untouched.
-
-   Anyone who has asked their machine for less movement is given none.
-   ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference){
 
-  /* Wind, not a pendulum. A gust leans the stem over, it comes back past
-     where it started and settles, and then there is a pause before the next
-     one. The steps are set at uneven places in the run so no two turns are
-     the same length, and because each piece is given a different run the
-     whole page never moves together. */
   @keyframes bloom-sway{
     0%  { rotate:-0.15deg; translate:0 0; }
     14% { rotate: 0.70deg; translate:0.6px 0; }
@@ -4016,7 +3306,6 @@ html.is-wide-phone .seam-arch::after{ z-index:1; }
     50%     { rotate: 0.16deg; translate:0  1px; }
   }
 
-  /* the flowers set between the pages */
   .seam-mark::after{
     transform-origin:50% 100%;
     animation:bloom-sway 9s ease-in-out infinite;
@@ -4026,7 +3315,6 @@ html.is-wide-phone .seam-arch::after{ z-index:1; }
   .seam-rose::after { animation:bloom-sway-c 10.5s ease-in-out -1s infinite; }
   .seam-daisy::after{ animation:bloom-sway-b 9.5s ease-in-out -6s infinite; }
 
-  /* the flowers the pages carry where the drawing is not used */
   .art-anemone, .note-fl, .note-euca, .faq-art{
     transform-origin:50% 100%;
     animation:bloom-sway 10s ease-in-out infinite;
@@ -4035,14 +3323,10 @@ html.is-wide-phone .seam-arch::after{ z-index:1; }
   .note-euca{ animation:bloom-sway-c 12s ease-in-out -5s infinite; }
   .faq-art  { animation:bloom-sway-b 10.5s ease-in-out -2s infinite; }
 
-  /* the lilies either side of the entourage turn about their feet, so the
-     stems stay put where they run down into the lace */
   .ent-lily{ transform-origin:50% 100%; }
   .ent-lily-l{ animation:bloom-sway-c 12s ease-in-out infinite; }
   .ent-lily-r{ animation:bloom-sway-b 13s ease-in-out -4s infinite; }
 
-  /* the ribbons: a hanging one turns about its pin, a ribbon laid across
-     the page only breathes, so neither end can lift off the paper */
   .ov-rib-pre{ transform-origin:50% 0%; animation:bloom-sway-c 13s ease-in-out infinite; }
   html.is-wide-phone .prelude::after{
     transform-origin:0% 0%;
@@ -4061,15 +3345,6 @@ html.is-wide-phone .seam-arch::after{ z-index:1; }
   }
 }
 
-/* ------------------------------------------------------------------
-   The two ways to the woods.
-
-   The map and Waze buttons sit quietly under the address and are easy to
-   read past, so every few seconds they give a small nudge -- a breath out
-   and back, the second one a moment behind the first, the way two things
-   pinned to the same page would not move at once. The nudge stops under a
-   finger or a pointer so it never fights with being pressed.
-   ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference){
   @keyframes map-nudge{
     0%, 70%, 100%{ scale:1; }
@@ -4083,14 +3358,6 @@ html.is-wide-phone .seam-arch::after{ z-index:1; }
   .mapbtn:hover, .mapbtn:focus-visible, .mapbtn:active{ animation-play-state:paused; }
 }
 
-/* ------------------------------------------------------------------
-   The button under the name field.
-
-   The field above it is white, so a white button under it read as one
-   piece with it. It is given the black page's own button instead -- the
-   same outline and the same letters as the one that opens the gallery --
-   so the field and the button are told apart at a glance.
-   ------------------------------------------------------------------ */
 html .pg-rsvp .cta#rsvp-look{
   background:transparent; color:#F2F1EC;
   border:1.5px solid rgba(255,255,255,.80);
@@ -4098,21 +3365,6 @@ html .pg-rsvp .cta#rsvp-look{
 html .pg-rsvp .cta#rsvp-look:hover{ background:rgba(255,255,255,.12); }
 html .pg-rsvp .cta#rsvp-look[disabled]{ opacity:.55; }
 
-/* ------------------------------------------------------------------
-   The door.
-
-   The invitation is sent with a code of its own in the link. Until that
-   code has been shown to the guest list and come back known, the sheet is
-   not drawn at all: a monogram and a line, on the same paper as the rest.
-   The page is held shut from the first moment the browser reads the file,
-   so nothing of the letter is ever on the glass before the code is known.
-
-   This is a curtain, not a lock, and it is worth saying plainly: the
-   files behind it are still files, and somebody who knows how can fetch
-   them. What it does is keep the invitation from opening for whoever a
-   link is passed on to, and it tells us when a code has been used from
-   somewhere new.
-   ------------------------------------------------------------------ */
 #gate{ display:none; }
 
 html.is-shut body > *:not(#gate):not(.sprite){ display:none !important; }
@@ -4144,8 +3396,6 @@ html.gate-off  #gate .gate-off{ display:block; }
 }
 #gate-retry:hover{ background:var(--ink); color:var(--paper); }
 
-/* the monogram breathes while the code is being looked up, so a slow
-   answer does not read as a page that has stopped */
 @media (prefers-reduced-motion: no-preference){
   @keyframes gate-breath{ 0%,100%{ opacity:.45; } 50%{ opacity:1; } }
   html.is-shut:not(.gate-told):not(.gate-off) .gate-mark{
@@ -4153,8 +3403,6 @@ html.gate-off  #gate .gate-off{ display:block; }
   }
 }
 
-/* the way back to the little search, when an invitation was opened from
-   its own link and the telephone is being passed round the table */
 .rsvp-back{
   margin:0; padding:0; background:none; border:0; cursor:pointer;
   font:inherit; color:inherit; letter-spacing:inherit;
@@ -4163,19 +3411,9 @@ html.gate-off  #gate .gate-off{ display:block; }
 }
 .rsvp-back:hover{ text-decoration-color:currentColor; }
 
-/* ------------------------------------------------------------------
-   The head of the gallery page is given back its paper.
-
-   The page below is black, for the photographs, but the strip across the
-   top is the same bar that carries the monogram everywhere else on the
-   site, and in black it read as a dead band with the mark lost inside it.
-   It is set on paper again, with the writing and the monogram in ink, and
-   the lace that follows is what makes the turn into the black.
-   ------------------------------------------------------------------ */
 body.is-wall .nav{
   background:var(--paper);
-  /* no rule under it: the lace is what makes the turn into the black,
-     and a hairline above the lace read as a second, duller one */
+
   border-bottom:0;
 }
 body.is-wall .nav-mark .mark-jm{ color:var(--ink); opacity:1; }
@@ -4183,18 +3421,6 @@ body.is-wall .nav .wall-up,
 body.is-wall .nav .text-cta{ color:var(--ink); }
 body.is-wall .nav .text-cta:hover{ color:var(--ink); }
 
-/* ------------------------------------------------------------------
-   The lilies of the entourage are given back to the air.
-
-   They were part of the drawing, and a drawing cannot move. So they are
-   cut out of it, the drawing is mended behind them, and they are laid
-   back in exactly their own places as pictures of their own. Each turns
-   about the foot of its stem -- the point where it runs down into the
-   lace -- so the join below never shifts, and the turn is less than a
-   degree: a breath through the room, not a wind.
-
-   The telephone keeps its own drawing, where the lilies sit elsewhere.
-   ------------------------------------------------------------------ */
 .ent-bloom{ display:none; }
 
 @media (min-width:60em){
@@ -4203,7 +3429,7 @@ body.is-wall .nav .text-cta:hover{ color:var(--ink); }
     display:block; position:absolute; z-index:2; pointer-events:none;
     height:auto;
   }
-  /* measured straight off her drawing, 1500 by 1733 */
+
   html:not(.is-wide-phone) .ent-bloom-l{
     left:0; top:59.435%; width:11.667%;
     transform-origin:50% 100%;
@@ -4219,30 +3445,15 @@ body.is-wall .nav .text-cta:hover{ color:var(--ink); }
   html:not(.is-wide-phone) .ent-bloom-r{ animation:bloom-sway-b 13.5s ease-in-out -4s infinite; }
 }
 
-/* ------------------------------------------------------------------
-   The dried stalks reach the lace.
-
-   Her letter is drawn a little wider than the page it sits on -- that is
-   how she set it, bleeding a hair off each side -- but the stylesheet's
-   own rule that no picture may pass its box was quietly squeezing it back
-   to the page's width. Smaller art, and a strip of bare paper left at the
-   foot where the stalks should have run down into the lace. The rule is
-   lifted for these pages only; the page keeps its hidden overflow, so
-   what hangs over the edge is simply not drawn, which is what she meant.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
   html:not(.is-wide-phone) .has-canva.cv-inset .canva{ max-width:none; }
 }
 
-/* and the same stalks carried on down through the lace itself */
 @media (min-width:60em){
   html:not(.is-wide-phone) #details::after{
     content:""; position:absolute; left:0; right:0; top:-6px; z-index:5;
     height:calc(4.36cqw + 6px); pointer-events:none;
-    /* The letter is a narrower, centred page than the join beneath it once
-       the screen passes about 1450px, so a strip laid across the whole screen
-       drifts away from the stalks it is carrying on. It is given her page's
-       own width instead, and centred the way her page is. */
+
     background:url(../img/st-laptop-letter.png?v=3) no-repeat center top/min(100%, 1450px) 100%;
     -webkit-mask-image:linear-gradient(#000,#000), url(../img/ph-lace-mask.png?v=2);
             mask-image:linear-gradient(#000,#000), url(../img/ph-lace-mask.png?v=2);
@@ -4257,18 +3468,6 @@ body.is-wall .nav .text-cta:hover{ color:var(--ink); }
   }
 }
 
-/* ------------------------------------------------------------------
-   The two ways to the woods, set together.
-
-   They stood far apart on the laptop page, one under the start of the
-   address and one well off to its right, which read as two separate
-   things rather than a pair. They are drawn up beside each other --
-   about a finger's width between them -- and the pair is centred under
-   the address above, measured off the page rather than guessed. Filled
-   in ink, because the paper around them is white and an outline alone
-   was easy to read past; the hard little shadow goes, since a black
-   shadow under a black button only thickened it.
-   ------------------------------------------------------------------ */
 @media (min-width:60em){
   html:not(.is-wide-phone) .ov-maps .mapbtn{
     background:var(--ink); color:var(--paper); border-color:var(--ink);
@@ -4277,7 +3476,29 @@ body.is-wall .nav .text-cta:hover{ color:var(--ink); }
   html:not(.is-wide-phone) .ov-maps .mapbtn:hover{
     background:#000; border-color:#000; transform:none;
   }
-  /* the address above is centred on 28.88% of the page */
+
   html:not(.is-wide-phone) .ov-maps .mapbtn:first-child{ left:17.88%; width:10.40%; }
   html:not(.is-wide-phone) .ov-maps .mapbtn:last-child{  left:29.88%; width:10.00%; }
 }
+
+html.is-wide-phone .ov-maps .mapbtn,
+html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn,
+html:not(.is-wide-phone) .ov-maps .mapbtn{
+  background:var(--ink); color:var(--paper);
+  border:1px solid var(--ink); border-radius:999px; box-shadow:none;
+  font-family:'Lato', system-ui, sans-serif; font-weight:700;
+  text-transform:uppercase; letter-spacing:.14em;
+}
+html.is-wide-phone .ov-maps .mapbtn:hover,
+html.is-wide-phone .ov-maps .mapbtn:focus-visible,
+html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn:hover,
+html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn:focus-visible{
+  background:#000; border-color:#000;
+  box-shadow:none; transform:none;
+}
+@media (min-width:60em){
+  html:not(.is-wide-phone) .pg-details .ov-maps .mapbtn{
+    font-size:min(1.00cqw, 13px);
+  }
+}
+html.is-wide-phone .ov-maps .mapbtn{ font-size:min(1.60cqw, 15.6px); }

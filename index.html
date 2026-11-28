@@ -2,85 +2,61 @@
 <html lang="en" class="is-sealed is-overture">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" id="port" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-(function(){
-  /* A telephone, not merely a small screen. A laptop set to show everything
-     larger reports a short screen and was being taken for one, which laid
-     the whole site out as it is laid out on a telephone. A finger is what
-     tells them apart.
-
-     A tablet held upright is given the telephone's pages too: it is a tall
-     screen in a pair of hands, which is what those pages were drawn for.
-     Laid on its side a tablet is wide enough for the laptop's pages, so
-     there it keeps them. */
+<meta name="viewport" id="port" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function() {
   var shortSide = Math.min(screen.width || 9999, screen.height || 9999);
-  /* Some tablets ask for the desktop kind of page and then answer that they
-     have no finger, so the count of fingers they can take is asked for too. */
-  var finger = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
-            || (navigator.maxTouchPoints || 0) > 1;
-
-  function decide(){
+  var finger = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || (navigator.maxTouchPoints || 0) > 1;
+  function decide() {
     var upright = window.innerWidth < window.innerHeight;
-    return finger && (shortSide < 820 || (shortSide < 1100 && upright));
+    return finger && (shortSide < 820 || shortSide < 1100 && upright);
   }
-
-  function apply(){
+  function apply() {
     var h = document.documentElement;
     var want = decide();
-    var has = / is-wide-phone\b/.test(' ' + h.className);
+    var has = / is-wide-phone\b/.test(" " + h.className);
     if (want === has) return;
-    var tag = document.getElementById('port');
-    if (want){
-      if (tag) tag.setAttribute('content', 'width=980, viewport-fit=cover');
-      h.className = (h.className + ' is-wide-phone').trim();
+    var tag = document.getElementById("port");
+    if (want) {
+      if (tag) tag.setAttribute("content", "width=980, viewport-fit=cover");
+      h.className = (h.className + " is-wide-phone").trim();
     } else {
-      if (tag) tag.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
-      h.className = h.className.replace(/\bis-wide-phone\b/, '').replace(/\s+/g, ' ').trim();
+      if (tag) tag.setAttribute("content", "width=device-width, initial-scale=1, viewport-fit=cover");
+      h.className = h.className.replace(/\bis-wide-phone\b/, "").replace(/\s+/g, " ").trim();
     }
   }
   apply();
-
-  /* The woods behind the envelope are asked for here, before anything else
-     on the page. The film used to be made when the page's own script ran,
-     by which time every picture in the letter had already been asked for
-     and the film had to wait its turn behind them: on a slow line the trees
-     stood quite still for twenty seconds and only then began to drift.
-     Asked for in the head, ahead of the first picture, it is already on its
-     way while the rest of the page is still being read. */
   try {
-    var tall = / is-wide-phone\b/.test(' ' + document.documentElement.className);
-    var film = document.createElement('video');
-    film.className = 'env-woods';
+    var tall = / is-wide-phone\b/.test(" " + document.documentElement.className);
+    var film = document.createElement("video");
+    film.className = "env-woods";
     film.muted = true;
     film.defaultMuted = true;
     film.loop = true;
     film.autoplay = true;
-    film.setAttribute('muted', '');
-    film.setAttribute('loop', '');
-    film.setAttribute('autoplay', '');
-    film.setAttribute('playsinline', '');
-    film.setAttribute('webkit-playsinline', '');
-    film.setAttribute('aria-hidden', 'true');
-    film.setAttribute('tabindex', '-1');
-    film.setAttribute('disablepictureinpicture', '');
-    film.setAttribute('preload', 'auto');
-    film.setAttribute('poster', tall ? 'assets/img/forest-first.jpg'
-                                     : 'assets/img/forest-wide-first.jpg');
-    film.src = tall ? 'assets/video/forest-loop.mp4?v=2'
-                    : 'assets/video/forest-wide.mp4?v=2';
+    film.setAttribute("muted", "");
+    film.setAttribute("loop", "");
+    film.setAttribute("autoplay", "");
+    film.setAttribute("playsinline", "");
+    film.setAttribute("webkit-playsinline", "");
+    film.setAttribute("aria-hidden", "true");
+    film.setAttribute("tabindex", "-1");
+    film.setAttribute("disablepictureinpicture", "");
+    film.setAttribute("preload", "auto");
+    film.setAttribute("poster", tall ? "assets/img/forest-first.jpg" : "assets/img/forest-wide-first.jpg");
+    film.src = tall ? "assets/video/forest-loop.mp4?v=2" : "assets/video/forest-wide.mp4?v=2";
     window.jmWoods = film;
   } catch (ignored) {}
-
-  /* A tablet turned on its side wants the laptop's pages, and turned back
-     upright it wants the telephone's. A telephone wants the telephone's
-     either way, so it is never asked twice. */
-  if (finger && shortSide >= 820){
-    window.addEventListener('orientationchange', function(){ setTimeout(apply, 60); });
-    window.addEventListener('resize', function(){ setTimeout(apply, 60); }, { passive: true });
+  if (finger && shortSide >= 820) {
+    window.addEventListener("orientationchange", function() {
+      setTimeout(apply, 60);
+    });
+    window.addEventListener("resize", function() {
+      setTimeout(apply, 60);
+    }, {
+      passive: true
+    });
   }
-})();
-</script>
+})()</script>
 
 <title>John + Maria</title>
 <meta name="description" content="John Rolly Gumbi and Ma. Rhea Gabas invite you to an intimate wedding in the forest. 2 February 2027, Timmy in the Woods, Antipolo, Rizal.">
@@ -94,10 +70,7 @@
 <meta property="og:url" content="https://byjohnandmaria.com/">
 <meta property="og:title" content="John + Maria &middot; 02.02.2027">
 <meta property="og:description" content="An intimate wedding in the middle of the forest. Timmy in the Woods, Antipolo.">
-<!-- A link sent on to somebody shows the two of them. The address is written
-     out in full because the places that draw these cards fetch the picture
-     on their own, from their own machines, and a path on its own means
-     nothing to them. -->
+
 <meta property="og:image" content="https://byjohnandmaria.com/assets/img/og-cover.jpg?v=1">
 <meta property="og:image:secure_url" content="https://byjohnandmaria.com/assets/img/og-cover.jpg?v=1">
 <meta property="og:image:type" content="image/jpeg">
@@ -119,175 +92,176 @@
 
 <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/reset.css?v=25">
-<link rel="stylesheet" href="assets/css/style.css?v=291">
-<script>
-/* The door. The code that came in the link is shown to the guest list
-   before any of the letter is drawn; the note in the stylesheet says what
-   this does and does not do. The page is held shut from here, the first
-   script the browser meets, so nothing of the invitation is ever on the
-   glass while the code is still unknown. */
-(function(){
-  /* The door is built but not yet shut. Turn it to true only once the
-     Guests sheet has its codes (run makeCodes in the script editor) and
-     the links have gone out; until then the site opens for anybody, as
-     it always has, so nothing is locked by surprise. The same line is in
-     photos.html and both must say the same thing. */
+<link rel="stylesheet" href="assets/css/style.css?v=293">
+<script>(function() {
   var DOOR = false;
-
-  var API = 'https://script.google.com/macros/s/AKfycbwX7itsDawc_Cr2QFfYpwr4Q4VMH3MoiU3BDVISYa8P35Sl_t4vzWMe3ndbmg5jAn4N/exec';
-  var KEY = 'jm-let-in';
+  var API = "https://script.google.com/macros/s/AKfycbwX7itsDawc_Cr2QFfYpwr4Q4VMH3MoiU3BDVISYa8P35Sl_t4vzWMe3ndbmg5jAn4N/exec";
+  var KEY = "jm-let-in";
   var h = document.documentElement;
-
-  function add(name){ if ((' ' + h.className + ' ').indexOf(' ' + name + ' ') < 0) h.className = (h.className + ' ' + name).trim(); }
-  function drop(name){ h.className = (' ' + h.className + ' ').split(' ' + name + ' ').join(' ').replace(/\s+/g, ' ').trim(); }
-
-  if (!DOOR){ ask0(); return; }
-
-  add('is-shut');
-
-  function asked(){
-    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || '');
-    return m ? m[1] : '';
+  function add(name) {
+    if ((" " + h.className + " ").indexOf(" " + name + " ") < 0) h.className = (h.className + " " + name).trim();
   }
-  function kept(){
-    try { return JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e){ return null; }
+  function drop(name) {
+    h.className = (" " + h.className + " ").split(" " + name + " ").join(" ").replace(/\s+/g, " ").trim();
   }
-  function keep(v){ try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e){} }
-
-  /* the code is taken out of the address once it is known, so a guest who
-     copies what is in the bar does not hand their own code on with it */
-  function tidy(){
+  if (!DOOR) {
+    ask0();
+    return;
+  }
+  add("is-shut");
+  function asked() {
+    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || "");
+    return m ? m[1] : "";
+  }
+  function kept() {
     try {
-      if (!/[?&](?:i|code)=/.test(location.search || '')) return;
-      var rest = (location.search || '').replace(/^\?/, '').split('&').filter(function(p){
-        return p && !/^(?:i|code)=/.test(p);
-      }).join('&');
-      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + (location.hash || ''));
-    } catch (e){}
-  }
-
-  function told(payload){
-    window.__jmInvite = payload;
-    try { window.dispatchEvent(new CustomEvent('jm-invite', { detail: payload })); }
-    catch (old){
-      try { var ev = document.createEvent('Event'); ev.initEvent('jm-invite', false, false); window.dispatchEvent(ev); }
-      catch (ignored) {}
+      return JSON.parse(window.localStorage.getItem(KEY) || "null");
+    } catch (e) {
+      return null;
     }
   }
-
-  function letIn(payload){
+  function keep(v) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(v));
+    } catch (e) {}
+  }
+  function tidy() {
+    try {
+      if (!/[?&](?:i|code)=/.test(location.search || "")) return;
+      var rest = (location.search || "").replace(/^\?/, "").split("&").filter(function(p) {
+        return p && !/^(?:i|code)=/.test(p);
+      }).join("&");
+      history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + (location.hash || ""));
+    } catch (e) {}
+  }
+  function told(payload) {
+    window.__jmInvite = payload;
+    try {
+      window.dispatchEvent(new CustomEvent("jm-invite", {
+        detail: payload
+      }));
+    } catch (old) {
+      try {
+        var ev = document.createEvent("Event");
+        ev.initEvent("jm-invite", false, false);
+        window.dispatchEvent(ev);
+      } catch (ignored) {}
+    }
+  }
+  function letIn(payload) {
     if (payload) told(payload);
-    drop('gate-told'); drop('gate-off'); drop('is-shut');
+    drop("gate-told");
+    drop("gate-off");
+    drop("is-shut");
     tidy();
   }
-
   var code = asked(), held = kept();
   if (!code && held && held.code) code = held.code;
-
-  if (!code){ add('gate-told'); return; }
-  if (held && held.code === code && held.found){ letIn(held); return; }
-
-  /* With the door open the code is still worth asking about: an
-     invitation opened from its own link goes straight to its own names,
-     and nothing is held back while the answer comes. */
-  function ask0(){
-    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || '');
-    var c = m ? m[1] : '';
+  if (!code) {
+    add("gate-told");
+    return;
+  }
+  if (held && held.code === code && held.found) {
+    letIn(held);
+    return;
+  }
+  function ask0() {
+    var m = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || "");
+    var c = m ? m[1] : "";
     var held = null;
-    try { held = JSON.parse(window.localStorage.getItem('jm-let-in') || 'null'); } catch (e){}
+    try {
+      held = JSON.parse(window.localStorage.getItem("jm-let-in") || "null");
+    } catch (e) {}
     if (!c && held && held.code) c = held.code;
     if (!c) return;
-    if (held && held.code === c && held.found){ told(held); tidy(); return; }
-    fetch(API + '?code=' + encodeURIComponent(c))
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (!d || !d.found) return;
-        d.code = c; told(d); tidy();
-        try { window.localStorage.setItem('jm-let-in', JSON.stringify(d)); } catch (e){}
-      })
-      .catch(function(){});
+    if (held && held.code === c && held.found) {
+      told(held);
+      tidy();
+      return;
+    }
+    fetch(API + "?code=" + encodeURIComponent(c)).then(function(r) {
+      return r.json();
+    }).then(function(d) {
+      if (!d || !d.found) return;
+      d.code = c;
+      told(d);
+      tidy();
+      try {
+        window.localStorage.setItem("jm-let-in", JSON.stringify(d));
+      } catch (e) {}
+    }).catch(function() {});
   }
-
-  function ask(){
-    drop('gate-off'); drop('gate-told');
+  function ask() {
+    drop("gate-off");
+    drop("gate-told");
     var over = false;
-    var bell = window.setTimeout(function(){ if (!over){ over = true; add('gate-off'); } }, 25000);
-
-    fetch(API + '?code=' + encodeURIComponent(code))
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (over) return;
-        over = true; window.clearTimeout(bell);
-        if (d && d.found){ d.code = code; keep(d); letIn(d); }
-        else add('gate-told');
-      })
-      .catch(function(){
-        if (over) return;
-        over = true; window.clearTimeout(bell);
-        add('gate-off');
-      });
+    var bell = window.setTimeout(function() {
+      if (!over) {
+        over = true;
+        add("gate-off");
+      }
+    }, 25e3);
+    fetch(API + "?code=" + encodeURIComponent(code)).then(function(r) {
+      return r.json();
+    }).then(function(d) {
+      if (over) return;
+      over = true;
+      window.clearTimeout(bell);
+      if (d && d.found) {
+        d.code = code;
+        keep(d);
+        letIn(d);
+      } else add("gate-told");
+    }).catch(function() {
+      if (over) return;
+      over = true;
+      window.clearTimeout(bell);
+      add("gate-off");
+    });
   }
-
-  document.addEventListener('click', function(ev){
-    if (ev.target && ev.target.id === 'gate-retry') ask();
+  document.addEventListener("click", function(ev) {
+    if (ev.target && ev.target.id === "gate-retry") ask();
   });
-
   ask();
-})();
-</script>
-<script>
-/* While the envelope is on the glass the sheet gives up the two strips of
-   paper it keeps for the scrollbar, so the woods can reach the edge. On a
-   window whose scrollbar takes real room, giving them up makes the page a
-   scrollbar's width wider for that moment, and the letter's lace edge was
-   seen to step inwards as the envelope left. The width of that strip is
-   measured once, here, before anything is drawn, and the sheet is told to
-   leave room for it even while the strips are not being kept. */
-(function(){
+})()</script>
+<script>(function() {
   try {
-    var d = document.createElement('div');
-    d.style.cssText = 'position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll';
+    var d = document.createElement("div");
+    d.style.cssText = "position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll";
     document.documentElement.appendChild(d);
     var w = d.offsetWidth - d.clientWidth;
     d.parentNode.removeChild(d);
-    document.documentElement.style.setProperty('--sbw', w + 'px');
+    document.documentElement.style.setProperty("--sbw", w + "px");
   } catch (ignored) {}
 })();
-(function(){
+
+(function() {
   var asked = /(^|[?&])open=1(&|$)/.test(location.search);
   if (!asked) {
     try {
-      if (window.sessionStorage.getItem('jm-open') === '1') {
+      if (window.sessionStorage.getItem("jm-open") === "1") {
         asked = true;
-        window.sessionStorage.removeItem('jm-open');
+        window.sessionStorage.removeItem("jm-open");
       }
     } catch (ignored) {}
   }
-  /* Once the envelope has been opened in this visit it is not asked to be
-     opened again: stepping out to the photographs and back, by the page's
-     own link or by the browser's own back, lands straight on the letter and
-     the song carries on. Asking for the page again -- a reload -- is a
-     fresh start, and there the envelope is shut and the song waits, which
-     is how she asked for it. */
   if (!asked) {
     try {
-      var kind = '';
-      if (window.performance && performance.getEntriesByType){
-        var e = performance.getEntriesByType('navigation')[0];
-        if (e) kind = e.type || '';
+      var kind = "";
+      if (window.performance && performance.getEntriesByType) {
+        var e = performance.getEntriesByType("navigation")[0];
+        if (e) kind = e.type || "";
       }
-      if (!kind && window.performance && performance.navigation){
-        kind = performance.navigation.type === 1 ? 'reload' : '';
+      if (!kind && window.performance && performance.navigation) {
+        kind = performance.navigation.type === 1 ? "reload" : "";
       }
-      if (kind !== 'reload' && window.sessionStorage.getItem('jm-seen') === '1') asked = true;
+      if (kind !== "reload" && window.sessionStorage.getItem("jm-seen") === "1") asked = true;
     } catch (ignored) {}
   }
   if (!asked) return;
   var h = document.documentElement;
-  h.className = (h.className.replace(/\bis-sealed\b/, '').replace(/\bis-overture\b/, '')
-                 + ' is-straight-in').trim();
-})();
-</script>
+  h.className = (h.className.replace(/\bis-sealed\b/, "").replace(/\bis-overture\b/, "") + " is-straight-in").trim();
+})()</script>
 </head>
 <body>
 
@@ -316,9 +290,7 @@
             <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/card-hand.webp?v=3" type="image/webp">
             <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/card-hand.jpg?v=2">
             <source srcset="assets/img/card-sheet.webp?v=4" type="image/webp">
-            <img class="card-sheet" src="assets/img/card-sheet.jpg?v=4"
-                 alt="Together with our families, we invite you to join us for an intimate wedding in the heart of the forest. Tuesday, 2nd February, Timmy in the Woods."
-                 width="1800" height="2539">
+            <img class="card-sheet" src="assets/img/card-sheet.jpg?v=4" alt="Together with our families, we invite you to join us for an intimate wedding in the heart of the forest. Tuesday, 2nd February, Timmy in the Woods." width="1800" height="2539">
           </picture>
         </div>
       </div>
@@ -333,44 +305,35 @@
       </picture>
       <picture>
         <source srcset="assets/img/env-bloom-b.webp?v=6" type="image/webp">
-        <img class="env-bloom env-bloom-b" src="assets/img/env-bloom-b.png?v=6" alt=""
-             width="540" height="574">
+        <img class="env-bloom env-bloom-b" src="assets/img/env-bloom-b.png?v=6" alt="" width="540" height="574">
       </picture>
       <picture>
         <source srcset="assets/img/env-bloom-a.webp?v=6" type="image/webp">
-        <img class="env-bloom env-bloom-a" src="assets/img/env-bloom-a.png?v=6" alt=""
-             width="780" height="667">
+        <img class="env-bloom env-bloom-a" src="assets/img/env-bloom-a.png?v=6" alt="" width="780" height="667">
       </picture>
       <picture>
         <source srcset="assets/img/env-rose.webp?v=6" type="image/webp">
-        <img class="env-rose" src="assets/img/env-rose.png?v=6" alt=""
-             width="500" height="503">
+        <img class="env-rose" src="assets/img/env-rose.png?v=6" alt="" width="500" height="503">
       </picture>
       <picture>
         <source srcset="assets/img/env-lily.webp?v=14" type="image/webp">
-        <img class="env-lily" src="assets/img/env-lily.png?v=14" alt=""
-             width="1100" height="1367">
+        <img class="env-lily" src="assets/img/env-lily.png?v=14" alt="" width="1100" height="1367">
       </picture>
       <div class="env-front">
         <div class="env-flap" aria-hidden="true">
           <div class="env-leaf">
             <picture>
               <source srcset="assets/img/flap-face.webp?v=2" type="image/webp">
-              <img class="flap-face" src="assets/img/flap-face.png?v=23" alt=""
-                   width="1551" height="910">
+              <img class="flap-face" src="assets/img/flap-face.png?v=23" alt="" width="1551" height="910">
             </picture>
-            <img class="flap-back" src="assets/img/flap-back.png?v=2" alt=""
-                 width="1551" height="910">
+            <img class="flap-back" src="assets/img/flap-back.png?v=2" alt="" width="1551" height="910">
           </div>
         </div>
         <span class="env-sheet">
 
-          <img class="env-cue" src="assets/img/env-cue.png" alt=""
-               width="688" height="64" aria-hidden="true">
-          <img class="env-caps" src="assets/img/env-caps.png" alt=""
-               width="984" height="96" aria-hidden="true">
-          <img class="env-script" src="assets/img/env-script.png"
-               alt="John and Maria" width="1036" height="176">
+          <img class="env-cue" src="assets/img/env-cue.png" alt="" width="688" height="64" aria-hidden="true">
+          <img class="env-caps" src="assets/img/env-caps.png" alt="" width="984" height="96" aria-hidden="true">
+          <img class="env-script" src="assets/img/env-script.png" alt="John and Maria" width="1036" height="176">
         </span>
         <button class="pearl" id="unseal" type="button" aria-label="Open the invitation">
           <span class="pearl-ring" aria-hidden="true"></span>
@@ -404,8 +367,7 @@
       <li><a href="#rsvp">RSVP</a></li>
     </ul>
 
-    <button class="nav-burger" id="nav-burger" type="button"
-            aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+    <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -430,11 +392,9 @@
     <picture>
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-land.webp?v=2" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-land.jpg?v=1">
-      <source srcset="assets/img/land-photo.webp?v=1" type="image/webp"><img class="land-shot" data-shot="10" src="assets/img/land-photo.jpg" loading="lazy" fetchpriority="high"
-         alt="John Rolly and Ma. Rhea in the hills of Antipolo" width="2000" height="1333">
+      <source srcset="assets/img/land-photo.webp?v=1" type="image/webp"><img class="land-shot" data-shot="10" src="assets/img/land-photo.jpg" loading="lazy" fetchpriority="high" alt="John Rolly and Ma. Rhea in the hills of Antipolo" width="2000" height="1333">
     </picture>
-    <img class="land-scr js-reveal" src="assets/img/scr-knot.svg?v=2"
-         alt="John Rolly and Ma. Rhea are tying the knot!" width="1952" height="512" loading="lazy">
+    <img class="land-scr js-reveal" src="assets/img/scr-knot.svg?v=2" alt="John Rolly and Ma. Rhea are tying the knot!" width="1952" height="512" loading="lazy">
     <p class="land-when">February 2, 2027</p>
     <p class="land-where">Antipolo City, Rizal</p>
   </section>
@@ -443,8 +403,7 @@
     <picture>
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-letter.webp?v=6" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-letter.jpg?v=5">
-      <img class="canva cv-letter" src="assets/img/pg-letter.jpg?v=3" alt=""
-         width="1472" height="773" aria-hidden="true" loading="lazy">
+      <img class="canva cv-letter" src="assets/img/pg-letter.jpg?v=3" alt="" width="1472" height="773" aria-hidden="true" loading="lazy">
     </picture>
     <div class="live">
     <div class="letter-in">
@@ -488,8 +447,7 @@
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-wed.webp?v=6" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-wed.jpg?v=5">
       <source srcset="assets/img/lap-wed.webp?v=3" type="image/webp">
-      <img decoding="async" class="canva cv-wed" src="assets/img/lap-wed.jpg?v=3" alt=""
-         width="1600" height="943" aria-hidden="true" loading="lazy">
+      <img decoding="async" class="canva cv-wed" src="assets/img/lap-wed.jpg?v=3" alt="" width="1600" height="943" aria-hidden="true" loading="lazy">
     </picture>
     <div class="live">
     <div class="det-in">
@@ -503,10 +461,8 @@
         <p class="det-where">#3 Mount Everest Avenue, Goldenhills<br>Subdivision, Antipolo, 1870 Rizal</p>
 
         <p class="det-links">
-          <a class="mapbtn" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/search/?api=1&amp;query=Timmy%20in%20the%20Woods%2C%20%233%20Mount%20Everest%20Avenue%2C%20Goldenhills%20Subdivision%2C%20Antipolo%2C%201870%20Rizal">Google Map</a>
-          <a class="mapbtn" target="_blank" rel="noopener"
-             href="https://waze.com/ul?q=Timmy%20in%20the%20Woods%20Antipolo&amp;navigate=yes">Waze</a>
+          <a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Timmy%20in%20the%20Woods%2C%20%233%20Mount%20Everest%20Avenue%2C%20Goldenhills%20Subdivision%2C%20Antipolo%2C%201870%20Rizal">Google Map</a>
+          <a class="mapbtn" target="_blank" rel="noopener" href="https://waze.com/ul?q=Timmy%20in%20the%20Woods%20Antipolo&amp;navigate=yes">Waze</a>
         </p>
       </div>
 
@@ -535,10 +491,8 @@
     </div>
 
     <p class="ov ov-maps">
-      <a class="mapbtn" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&amp;query=Timmy%20in%20the%20Woods%2C%20%233%20Mount%20Everest%20Avenue%2C%20Goldenhills%20Subdivision%2C%20Antipolo%2C%201870%20Rizal">Google Map</a>
-      <a class="mapbtn" target="_blank" rel="noopener"
-         href="https://waze.com/ul?q=Timmy%20in%20the%20Woods%20Antipolo&amp;navigate=yes">Waze</a>
+      <a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Timmy%20in%20the%20Woods%2C%20%233%20Mount%20Everest%20Avenue%2C%20Goldenhills%20Subdivision%2C%20Antipolo%2C%201870%20Rizal">Google Map</a>
+      <a class="mapbtn" target="_blank" rel="noopener" href="https://waze.com/ul?q=Timmy%20in%20the%20Woods%20Antipolo&amp;navigate=yes">Waze</a>
     </p>
 
     <button class="art-tap tap-det-a" type="button" data-shot="7" aria-label="See this photo larger"></button>
@@ -549,10 +503,8 @@
 
   <section class="pg is-plain pg-day" id="ourday">
     <div class="prelude">
-      <picture><source srcset="assets/img/prelude.webp?v=1" type="image/webp"><img decoding="async" class="prelude-shot" data-shot="16" src="assets/img/prelude.jpg?v=2" alt=""
-           width="2000" height="1127" aria-hidden="true" loading="lazy"></picture>
-      <img decoding="async" class="ov-rib ov-rib-pre" src="assets/img/lap-rib-pre.png?v=3"
-           alt="" width="1537" height="643" aria-hidden="true" loading="lazy">
+      <picture><source srcset="assets/img/prelude.webp?v=1" type="image/webp"><img decoding="async" class="prelude-shot" data-shot="16" src="assets/img/prelude.jpg?v=2" alt="" width="2000" height="1127" aria-hidden="true" loading="lazy"></picture>
+      <img decoding="async" class="ov-rib ov-rib-pre" src="assets/img/lap-rib-pre.png?v=3" alt="" width="1537" height="643" aria-hidden="true" loading="lazy">
       <div class="prelude-in">
         <img decoding="async" class="prelude-t" src="assets/img/scr-prelude.svg" alt="our prelude to forever&hellip;" width="1818" height="306" loading="lazy">
         <div class="count" aria-label="Countdown to the wedding">
@@ -573,8 +525,7 @@
     <picture>
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-note.webp?v=3" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-note.jpg?v=2">
-      <img decoding="async" class="canva" src="assets/img/pg-note.jpg" alt=""
-         width="1366" height="768" aria-hidden="true" loading="lazy">
+      <img decoding="async" class="canva" src="assets/img/pg-note.jpg" alt="" width="1366" height="768" aria-hidden="true" loading="lazy">
     </picture>
     <div class="live">
     <div class="note-three">
@@ -617,8 +568,7 @@
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-story.webp?v=3" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-story.jpg?v=2">
       <source srcset="assets/img/lap-story.webp?v=2" type="image/webp">
-      <img decoding="async" class="canva" src="assets/img/lap-story.jpg?v=2" alt=""
-         width="1600" height="1518" aria-hidden="true" loading="lazy">
+      <img decoding="async" class="canva" src="assets/img/lap-story.jpg?v=2" alt="" width="1600" height="1518" aria-hidden="true" loading="lazy">
     </picture>
     <div class="live">
     <div class="sto-in">
@@ -715,16 +665,11 @@
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-ent.webp?v=9" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-ent.jpg?v=8">
       <source srcset="assets/img/lap-ent.webp?v=11" type="image/webp">
-      <img decoding="async" class="canva" src="assets/img/lap-ent.jpg?v=11" alt=""
-         width="1500" height="1733" aria-hidden="true" loading="lazy">
+      <img decoding="async" class="canva" src="assets/img/lap-ent.jpg?v=11" alt="" width="1500" height="1733" aria-hidden="true" loading="lazy">
     </picture>
-    <!-- Her two lilies are lifted off the drawing and laid back over it in
-         their own places, so the air can move them. Each turns about the
-         foot of its stem, which is where it meets the lace below. -->
-    <img decoding="async" class="ent-bloom ent-bloom-l" src="assets/img/ent-bloom-l.png?v=1"
-         alt="" width="175" height="703" aria-hidden="true" loading="lazy">
-    <img decoding="async" class="ent-bloom ent-bloom-r" src="assets/img/ent-bloom-r.png?v=1"
-         alt="" width="340" height="533" aria-hidden="true" loading="lazy">
+
+    <img decoding="async" class="ent-bloom ent-bloom-l" src="assets/img/ent-bloom-l.png?v=1" alt="" width="175" height="703" aria-hidden="true" loading="lazy">
+    <img decoding="async" class="ent-bloom ent-bloom-r" src="assets/img/ent-bloom-r.png?v=1" alt="" width="340" height="533" aria-hidden="true" loading="lazy">
     <div class="live">
     <img decoding="async" class="ent-lily ent-lily-l" src="assets/img/ent-lily-l.png" alt="" width="349" height="813" aria-hidden="true" loading="lazy">
     <img decoding="async" class="ent-lily ent-lily-r" src="assets/img/ent-lily-r.png" alt="" width="503" height="726" aria-hidden="true" loading="lazy">
@@ -820,8 +765,7 @@
 
   <section class="pg pg-pv" id="photos">
     <div class="pv-in">
-      <img decoding="async" class="pv-scr js-reveal" src="assets/img/scr-pv.png"
-           alt="Our story, your version" width="883" height="513" loading="lazy">
+      <img decoding="async" class="pv-scr js-reveal" src="assets/img/scr-pv.png" alt="Our story, your version" width="883" height="513" loading="lazy">
 
       <div class="pv-text js-reveal">
         <p class="pv-lede">While our photographers and videographers<br class="hold">
@@ -849,12 +793,10 @@
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-gift.webp?v=3" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-gift.jpg?v=2">
       <source srcset="assets/img/lap-gift.webp?v=1" type="image/webp">
-      <img decoding="async" class="canva" src="assets/img/lap-gift.jpg?v=1" alt=""
-         width="1600" height="900" aria-hidden="true" loading="lazy">
+      <img decoding="async" class="canva" src="assets/img/lap-gift.jpg?v=1" alt="" width="1600" height="900" aria-hidden="true" loading="lazy">
     </picture>
     <div class="live">
-    <img decoding="async" class="scr scr-gift js-reveal" src="assets/img/scr-presence.png"
-         alt="Your presence and prayer are that we request." width="870" height="242" loading="lazy">
+    <img decoding="async" class="scr scr-gift js-reveal" src="assets/img/scr-presence.png" alt="Your presence and prayer are that we request." width="870" height="242" loading="lazy">
 
     <figure class="taped taped-g1 js-reveal">
       <img decoding="async" class="tape" src="assets/img/tape-l.png" alt="" width="924" height="406" loading="lazy">
@@ -870,8 +812,7 @@
          But if you desire to give nonetheless,<br>
          monetary gift is the one we suggest.</p>
       <p>Thank you for being part of this milestone with us.</p>
-      <img decoding="async" class="gift-qr" src="assets/img/instapay.png"
-           alt="InstaPay QR code for John and Maria" width="914" height="915" loading="lazy">
+      <img decoding="async" class="gift-qr" src="assets/img/instapay.png" alt="InstaPay QR code for John and Maria" width="914" height="915" loading="lazy">
     </div>
     </div>
 
@@ -879,8 +820,7 @@
       <img decoding="async" class="tape" src="assets/img/tape-l.png" alt="" width="924" height="406" loading="lazy">
       <img decoding="async" src="assets/img/gift-photo-a.jpg" alt="" width="720" height="921" loading="lazy">
     </figure>
-    <img decoding="async" class="ov ov-qr" src="assets/img/instapay.png"
-         alt="InstaPay QR code for John and Maria" width="720" height="720" loading="lazy">
+    <img decoding="async" class="ov ov-qr" src="assets/img/instapay.png" alt="InstaPay QR code for John and Maria" width="720" height="720" loading="lazy">
 
     <figure class="taped ov ov-g2" aria-hidden="true">
       <img decoding="async" class="tape tape-flip" src="assets/img/tape-r.png" alt="" width="850" height="585" loading="lazy">
@@ -898,8 +838,7 @@
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-song.webp?v=4" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-song.jpg?v=3">
       <source srcset="assets/img/lap-verse.webp?v=1" type="image/webp">
-      <img decoding="async" class="canva" src="assets/img/lap-verse.jpg?v=1" alt=""
-         width="1600" height="900" aria-hidden="true" loading="lazy">
+      <img decoding="async" class="canva" src="assets/img/lap-verse.jpg?v=1" alt="" width="1600" height="900" aria-hidden="true" loading="lazy">
     </picture>
     <div class="live">
     <div class="verse js-reveal">
@@ -909,8 +848,7 @@
         <img decoding="async" src="assets/img/verse-photo.jpg?v=2" alt="John and Maria" width="620" height="821" loading="lazy">
       </figure>
       <img decoding="async" class="verse-num" src="assets/img/scr-63.png" alt="6:3" width="175" height="177" loading="lazy">
-      <img decoding="async" class="verse-line" src="assets/img/scr-beloved.png"
-           alt="&ldquo;I am my Beloveds, and my Beloved is Mine&rdquo;" width="1087" height="145" loading="lazy">
+      <img decoding="async" class="verse-line" src="assets/img/scr-beloved.png" alt="&ldquo;I am my Beloveds, and my Beloved is Mine&rdquo;" width="1087" height="145" loading="lazy">
     </div>
     </div>
 
@@ -918,8 +856,7 @@
       <img decoding="async" class="tape" src="assets/img/tape-l.png" alt="" width="924" height="406" loading="lazy">
       <img decoding="async" src="assets/img/verse-photo.jpg?v=2" alt="" width="620" height="821" loading="lazy">
     </figure>
-    <img decoding="async" class="ov ov-song" src="assets/img/scr-song.png" alt=""
-         width="498" height="296" aria-hidden="true" loading="lazy">
+    <img decoding="async" class="ov ov-song" src="assets/img/scr-song.png" alt="" width="498" height="296" aria-hidden="true" loading="lazy">
 
     <button class="art-tap tap-verse" type="button" data-shot="14" aria-label="See this photo larger"></button>
   </section>
@@ -929,8 +866,7 @@
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-faq.webp?v=3" type="image/webp">
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-faq.jpg?v=2">
       <source srcset="assets/img/lap-faq.webp?v=1" type="image/webp">
-      <img decoding="async" class="canva cv-faq" src="assets/img/lap-faq.jpg?v=1" alt=""
-         width="1600" height="900" aria-hidden="true" loading="lazy">
+      <img decoding="async" class="canva cv-faq" src="assets/img/lap-faq.jpg?v=1" alt="" width="1600" height="900" aria-hidden="true" loading="lazy">
     </picture>
     <div class="live">
     <div class="faq-wrap">
@@ -998,8 +934,7 @@
             <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
             <path d="M15.4 15.4 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
           </svg>
-          <input class="field" id="rsvp-name" name="name" type="text" aria-label="Your name"
-                 autocomplete="name" placeholder="Your full name or first name">
+          <input class="field" id="rsvp-name" name="name" type="text" aria-label="Your name" autocomplete="name" placeholder="Your full name or first name">
           <button class="search-x" type="reset" aria-label="Clear">&times;</button>
         </div>
       </div>
@@ -1022,8 +957,7 @@
 
       <div class="row row-food">
         <label class="field-label" for="rsvp-food">Food Restrictions:</label>
-        <textarea class="pad" id="rsvp-food" rows="3"
-                  placeholder="Anything we should know? Allergies, or what you would rather not have."></textarea>
+        <textarea class="pad" id="rsvp-food" rows="3" placeholder="Anything we should know? Allergies, or what you would rather not have."></textarea>
       </div>
 
       <button class="cta" type="button" id="rsvp-send">Confirm response</button>
@@ -1068,10 +1002,8 @@
 
 <button class="music" id="music-toggle" type="button" aria-label="Play music" aria-pressed="false" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path class="m-on"  d="M4 9v6h4l5 4V5L8 9H4z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12"
-          fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-    <path class="m-off" d="M4 9v6h4l5 4V5L8 9H4z M17 9.5l4 5 M21 9.5l-4 5"
-          fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="m-on" d="M4 9v6h4l5 4V5L8 9H4z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="m-off" d="M4 9v6h4l5 4V5L8 9H4z M17 9.5l4 5 M21 9.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
   </svg>
 </button>
 
