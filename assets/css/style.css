@@ -2525,9 +2525,9 @@ html.is-wide-phone .seam-ribbon{
   background:var(--paper) url(../img/ph-rib-faq.png?v=2) no-repeat left -4% top/93% auto;
 }
 
-html.is-wide-phone .pg-faq.cv-inset{ aspect-ratio:980/1337; background:var(--paper); }
+html.is-wide-phone .pg-faq.cv-inset{ aspect-ratio:980/1508; background:var(--paper); }
 html.is-wide-phone .pg-faq.cv-inset .canva{
-  left:11%; width:78%; top:0; height:100%; object-fit:contain;
+  left:6%; width:88%; top:0; height:100%; object-fit:contain;
 }
 html.is-wide-phone .pg-verse{
   background:var(--paper);
