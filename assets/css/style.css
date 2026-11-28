@@ -2585,8 +2585,15 @@ html.is-wide-phone .has-canva.cv-inset .canva{
 html.is-wide-phone .note-page{ aspect-ratio:1745/3268; }
 
 /* the living pieces move to where she drew them on the telephone page */
-html.is-wide-phone .ov-maps{ top:46.4%; height:3.2%; }
-html.is-wide-phone .ov-maps .mapbtn{ width:14%; font-size:min(1.7cqw, 16.5px); }
+/* Measured off her own drawing: she set the two buttons in a band from
+   47.57% to 50.09% down the page, and the writing inside them stood more
+   than half the height of the button. Ours sat higher, was a third too
+   tall and carried lettering so small the button looked empty. */
+html.is-wide-phone .ov-maps{ top:47.57%; height:2.52%; }
+html.is-wide-phone .ov-maps .mapbtn{
+  width:14%; font-size:min(2.30cqw, 22.5px);
+  line-height:1; padding:0; min-width:0; box-sizing:border-box;
+}
 html.is-wide-phone .ov-maps .mapbtn:first-child{ left:28%; }
 html.is-wide-phone .ov-maps .mapbtn:last-child{  left:57%; width:13%; }
 
@@ -2612,8 +2619,10 @@ html.is-wide-phone .ov-maps .mapbtn{
   border:1.5px solid var(--ink); background:var(--ink); color:var(--paper);
   box-shadow:none; border-radius:999px;
 }
-html.is-wide-phone .ov-maps .mapbtn:first-child{ left:36.51%; width:13.70%; }
-html.is-wide-phone .ov-maps .mapbtn:last-child{  left:52.41%; width:13.20%; }
+/* and set on the middle she herself gave them -- 49.14% of the page, not
+   the middle of the address above, which she drew a little to the right */
+html.is-wide-phone .ov-maps .mapbtn:first-child{ left:32.74%; width:15.60%; }
+html.is-wide-phone .ov-maps .mapbtn:last-child{  left:50.54%; width:15.00%; }
 
 html.is-wide-phone .ov-qr{ left:30%; top:39%; width:36%; aspect-ratio:1/1; }
 
@@ -3323,9 +3332,16 @@ html.is-wide-phone .ov-maps .mapbtn:hover{ transform:none; box-shadow:none; }
    answers a thumb is grown above and below without moving the writing: the
    padding reaches out, the negative margin puts the box back where she drew
    it. */
+/* The room for a thumb is given by a reach that is not drawn, rather than by
+   padding: padding was being added to the button's own height and the pill
+   came out a third taller than the one she drew, with the lettering adrift
+   in the middle of it. */
 html.is-wide-phone .ov-maps .mapbtn{
-  padding-block:2.2vw; margin-block:-2.2vw;
+  padding-block:0; margin-block:0;
   -webkit-tap-highlight-color:transparent;
+}
+html.is-wide-phone .ov-maps .mapbtn::before{
+  content:""; position:absolute; left:0; right:0; top:-2.2vw; bottom:-2.2vw;
 }
 
 /* The photograph she drew inside the gold frame on the love story page opens
@@ -3897,11 +3913,11 @@ html.is-wide-phone .rsvp-find .row{
             mask-composite:add;
   }
   html:not(.is-wide-phone) .on-ent + .pg-pv::after{
-    background-image:url(../img/st-laptop-ent.png?v=2);
+    background-image:url(../img/st-laptop-ent.png?v=3);
   }
   /* and the single stalk that comes down out of the questions */
   html:not(.is-wide-phone) .pg-rsvp::after{
-    background-image:url(../img/st-laptop-faq.png?v=2);
+    background-image:url(../img/st-laptop-faq.png?v=3);
   }
 }
 
@@ -3926,10 +3942,10 @@ html.is-wide-phone .seam-arch::before{
           mask-composite:add;
 }
 html.is-wide-phone .seam-arch.on-ent::before{
-  background-image:url(../img/st-phone-ent.png?v=2);
+  background-image:url(../img/st-phone-ent.png?v=3);
 }
 html.is-wide-phone .seam-arch:not(.on-ent)::before{
-  background-image:url(../img/st-phone-letter.png?v=2);
+  background-image:url(../img/st-phone-letter.png?v=3);
 }
 html.is-wide-phone .seam-arch::after{ z-index:1; }
 
@@ -4212,7 +4228,11 @@ body.is-wall .nav .text-cta:hover{ color:var(--ink); }
   html:not(.is-wide-phone) #details::after{
     content:""; position:absolute; left:0; right:0; top:-6px; z-index:5;
     height:calc(4.36cqw + 6px); pointer-events:none;
-    background:url(../img/st-laptop-letter.png?v=2) no-repeat left top/100% 100%;
+    /* The letter is a narrower, centred page than the join beneath it once
+       the screen passes about 1450px, so a strip laid across the whole screen
+       drifts away from the stalks it is carrying on. It is given her page's
+       own width instead, and centred the way her page is. */
+    background:url(../img/st-laptop-letter.png?v=3) no-repeat center top/min(100%, 1450px) 100%;
     -webkit-mask-image:linear-gradient(#000,#000), url(../img/ph-lace-mask.png?v=2);
             mask-image:linear-gradient(#000,#000), url(../img/ph-lace-mask.png?v=2);
     -webkit-mask-size:100% 6px, auto 4.36cqw;
