@@ -374,7 +374,7 @@
         window.clearTimeout(slow);
         busy(look, false);
       }
-      askGoogleTwice(RSVP_ENDPOINT + "?name=" + encodeURIComponent(name)).then(function(data) {
+      askGoogleTwice(RSVP_ENDPOINT + "?name=" + encodeURIComponent(name) + "&tag=" + encodeURIComponent(window.__jmWho && window.__jmWho().tag || "")).then(function(data) {
         done();
         if (!data || !data.found) {
           say(data && data.several ? "That name belongs to more than one guest. Please type your first name, or your full name." : "We could not find that name. Try your first name. If it still does not come up, please let us know.", "bad");
@@ -544,6 +544,10 @@
           party: current.party || "",
           lookup: input.value.trim(),
           code: window.__jmInvite && window.__jmInvite.code || "",
+          on: window.__jmWho && window.__jmWho().on || "",
+          kind: window.__jmWho && window.__jmWho().kind || "",
+          app: window.__jmWho && window.__jmWho().app || "",
+          tag: window.__jmWho && window.__jmWho().tag || "",
           food: food && food.value.trim() || "",
           replies: replies.map(function(r) {
             return {

@@ -3315,6 +3315,8 @@ html.is-wide-phone .seam-arch::after{ z-index:1; }
   .seam-rose::after { animation:bloom-sway-c 10.5s ease-in-out -1s infinite; }
   .seam-daisy::after{ animation:bloom-sway-b 9.5s ease-in-out -6s infinite; }
 
+  html.is-wide-phone .seam-mark.on-rsvp::after{ animation:none; }
+
   .art-anemone, .note-fl, .note-euca, .faq-art{
     transform-origin:50% 100%;
     animation:bloom-sway 10s ease-in-out infinite;

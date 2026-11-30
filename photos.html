@@ -34,7 +34,7 @@
 
 <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/reset.css?v=25">
-<link rel="stylesheet" href="assets/css/style.css?v=298">
+<link rel="stylesheet" href="assets/css/style.css?v=299">
 <script>(function() {
   var DOOR = false;
   var API = "https://script.google.com/macros/s/AKfycbwX7itsDawc_Cr2QFfYpwr4Q4VMH3MoiU3BDVISYa8P35Sl_t4vzWMe3ndbmg5jAn4N/exec";
@@ -166,6 +166,67 @@
   });
   ask();
 })()</script>
+<script>(function() {
+  function who() {
+    if (who.said) return who.said;
+    var word = "";
+    try {
+      word = window.localStorage.getItem("jm-tag") || "";
+      if (!word) {
+        word = "v" + Math.random().toString(36).slice(2, 8) + Math.random().toString(36).slice(2, 6);
+        window.localStorage.setItem("jm-tag", word);
+      }
+    } catch (ignored) {}
+    var small = Math.min(screen.width || 9999, screen.height || 9999);
+    var finger = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || (navigator.maxTouchPoints || 0) > 1;
+    var ua = String(navigator.userAgent || "");
+    var kind = /iPhone/i.test(ua) ? "iPhone" : /iPad/i.test(ua) ? "iPad" : /Macintosh/i.test(ua) && finger ? "iPad" : /Android/i.test(ua) ? /Mobile/i.test(ua) ? "Android phone" : "Android tablet" : /Windows/i.test(ua) ? "Windows" : /CrOS/i.test(ua) ? "Chromebook" : /Macintosh|Mac OS X/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "not sure";
+    var app = /FBAN|FBAV|FB_IAB|FB4A/i.test(ua) ? "Facebook app" : /Instagram/i.test(ua) ? "Instagram app" : /Messenger/i.test(ua) ? "Messenger app" : /Line\//i.test(ua) ? "LINE app" : /Viber/i.test(ua) ? "Viber app" : /EdgA?\//i.test(ua) ? "Edge" : /SamsungBrowser/i.test(ua) ? "Samsung Internet" : /OPR\/|Opera/i.test(ua) ? "Opera" : /Firefox|FxiOS/i.test(ua) ? "Firefox" : /CriOS|Chrome/i.test(ua) ? "Chrome" : /Safari/i.test(ua) ? "Safari" : "not sure";
+    var on = /iPad|Android tablet/.test(kind) ? "tablet" : /iPhone|Android phone/.test(kind) ? "phone" : !finger ? "computer" : small < 820 ? "phone" : "tablet";
+    who.said = {
+      tag: word,
+      on: on,
+      kind: kind,
+      app: app
+    };
+    return who.said;
+  }
+  window.__jmWho = who;
+  var host = location.hostname || "";
+  if (location.protocol === "file:") return;
+  if (host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "") return;
+  var API = "https://script.google.com/macros/s/AKfycbwX7itsDawc_Cr2QFfYpwr4Q4VMH3MoiU3BDVISYa8P35Sl_t4vzWMe3ndbmg5jAn4N/exec";
+  var look = /[?&](?:i|code)=([A-Za-z0-9_-]{3,24})/.exec(location.search || "");
+  var code = look ? look[1] : "";
+  var how = code ? "link" : "plain";
+  if (!code) {
+    try {
+      var held = JSON.parse(window.localStorage.getItem("jm-let-in") || "null");
+      if (held && held.code) {
+        code = held.code;
+        how = "back";
+      }
+    } catch (ignored) {}
+  }
+  var back = "0";
+  try {
+    if (window.localStorage.getItem("jm-been")) back = "1";
+    window.localStorage.setItem("jm-been", "1");
+  } catch (ignored) {}
+  var me = who();
+  var page = /photos/.test(location.pathname || "") ? "gallery" : "invitation";
+  try {
+    (new Image).src = API + "?visit=1" + "&page=" + encodeURIComponent(page) + "&how=" + encodeURIComponent(how) + "&dev=" + encodeURIComponent(me.on) + "&kind=" + encodeURIComponent(me.kind) + "&app=" + encodeURIComponent(me.app) + "&tag=" + encodeURIComponent(me.tag) + "&back=" + back + (code ? "&c=" + encodeURIComponent(code) : "") + "&t=" + Date.now();
+  } catch (ignored) {}
+  try {
+    if (/[?&](?:i|code)=/.test(location.search || "")) {
+      var rest = (location.search || "").replace(/^\?/, "").split("&").filter(function(part) {
+        return part && !/^(?:i|code)=/.test(part);
+      }).join("&");
+      history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + (location.hash || ""));
+    }
+  } catch (ignored) {}
+})()</script>
 </head>
 <body class="is-wall">
 
@@ -254,6 +315,6 @@
   </svg>
 </button>
 
-<script src="assets/js/main.js?v=119"></script>
+<script src="assets/js/main.js?v=120"></script>
 </body>
 </html>
