@@ -89,7 +89,7 @@
 
 <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/reset.css?v=25">
-<link rel="stylesheet" href="assets/css/style.css?v=299">
+<link rel="stylesheet" href="assets/css/style.css?v=300">
 <script>(function() {
   var DOOR = false;
   var API = "https://script.google.com/macros/s/AKfycbwX7itsDawc_Cr2QFfYpwr4Q4VMH3MoiU3BDVISYa8P35Sl_t4vzWMe3ndbmg5jAn4N/exec";
@@ -1025,6 +1025,19 @@
     <p class="hint" id="rsvp-alt"></p>
   </section>
 
+  <div class="shut-note" id="rsvp-shut" role="dialog" aria-modal="true" aria-labelledby="shut-h" aria-describedby="shut-b" hidden>
+    <div class="shut-card">
+      <h2 class="shut-h" id="shut-h">RSVP is now closed</h2>
+      <div class="shut-b" id="shut-b">
+        <p>If you weren&rsquo;t able to RSVP by December 15, your invitation will be
+           considered declined.</p>
+        <p>For any changes to your response or other concerns, please feel free to
+           reach out to the couple directly.</p>
+      </div>
+      <button class="cta" type="button" id="shut-ok">Close</button>
+    </div>
+  </div>
+
   <section class="pg pg-end">
     <picture>
       <source media="(pointer: coarse) and (max-width: 1000px)" srcset="assets/img/ph-end.webp?v=3" type="image/webp">
@@ -1065,6 +1078,6 @@
   </svg>
 </button>
 
-<script src="assets/js/main.js?v=120"></script>
+<script src="assets/js/main.js?v=121"></script>
 </body>
 </html>

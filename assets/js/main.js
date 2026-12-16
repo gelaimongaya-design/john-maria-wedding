@@ -289,6 +289,31 @@
     var alt = document.getElementById("rsvp-alt");
     var food = document.getElementById("rsvp-food");
     if (!find || !RSVP_ENDPOINT) return;
+    var REPLYING = false;
+    var shut = document.getElementById("rsvp-shut");
+    var shutOk = document.getElementById("shut-ok");
+    var cameFrom = null;
+    function raiseNotice() {
+      if (!shut) return;
+      cameFrom = document.activeElement;
+      shut.hidden = false;
+      if (shutOk) shutOk.focus();
+    }
+    function dropNotice() {
+      if (!shut || shut.hidden) return;
+      shut.hidden = true;
+      if (cameFrom && cameFrom.focus) cameFrom.focus();
+      cameFrom = null;
+    }
+    if (shut) {
+      if (shutOk) shutOk.addEventListener("click", dropNotice);
+      shut.addEventListener("click", function(ev) {
+        if (ev.target === shut) dropNotice();
+      });
+      document.addEventListener("keydown", function(ev) {
+        if (ev.key === "Escape" || ev.key === "Esc") dropNotice();
+      });
+    }
     find.hidden = false;
     if (alt) alt.textContent = "If your name does not come up, let us know";
     var current = null;
@@ -413,7 +438,17 @@
       again.hidden = waiting.length > 0;
       send.hidden = !waiting.length;
       busy(send, false);
-      if (!waiting.length) {
+      if (!REPLYING) {
+        party.classList.add("is-shut-out");
+        [].forEach.call(list.querySelectorAll("input"), function(box) {
+          box.disabled = true;
+        });
+        if (food) food.disabled = true;
+        if (others) others.hidden = true;
+      }
+      if (!REPLYING && waiting.length) {
+        say("");
+      } else if (!waiting.length) {
         say(members.length === 1 ? "You have already replied. Thank you." : "Everyone on this invitation has replied. Thank you.");
       } else {
         say("");
@@ -516,7 +551,18 @@
       });
     }
     again.addEventListener("click", reset);
+    list.addEventListener("click", function(ev) {
+      if (REPLYING) return;
+      if (ev.target && ev.target.closest && ev.target.closest(".reply")) {
+        ev.preventDefault();
+        raiseNotice();
+      }
+    });
     send.addEventListener("click", function() {
+      if (!REPLYING) {
+        raiseNotice();
+        return;
+      }
       if (!current) return;
       var members = current.members || [];
       var replies = [];
